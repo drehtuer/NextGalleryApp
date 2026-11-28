@@ -7,7 +7,7 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinBaseExtension
 internal fun Project.configureAndroidCommon(android: CommonExtension) {
     android.namespace = Namespaces.forProject(path)
     android.compileSdk = libs.intVersion("androidCompileSdk")
-    android.compileSdkMinor = 0
+    android.compileSdkMinor = libs.intVersion("androidCompileSdkMinor")
     android.defaultConfig.minSdk = libs.intVersion("androidMinSdk")
     android.lint.apply {
         abortOnError = true

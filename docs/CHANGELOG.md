@@ -6,6 +6,10 @@ tagging. The release workflow uses that section as the release notes, so it must
 
 ## Unreleased
 
+- Updated: Compose BOM 2026.11.01 (Compose 1.13), Android Gradle plugin 9.5.2, Gradle 9.9.2, Robolectric 4.18.1 and
+  KSP 2.3.14, which fixes the lost library symbols of 2.3.13 (google/ksp#3286).
+- Build: compiles against Android SDK 37.2 (`compileSdkMinor = 2`), which Compose 1.13 requires; minSdk and targetSdk
+  stay 37.
 - Fixed: a remote image whose original failed to load stayed black; it now says so and offers "Try again".
 - Fixed: while the original loads without a size from the server, the progress said "x of 0 MB"; it now shows only the
   megabytes received.
