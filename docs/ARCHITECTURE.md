@@ -106,11 +106,11 @@ Rules:
 - The settings plugin `nextgallery.dependency-floors` in `build-logic/settings` (its own jar, because Gradle loads settings plugins into a class loader that cannot see AGP) raises libraries that the build tools pull in with known vulnerabilities to a fixed version, in every build script classpath and project configuration (D62). build-logic is compiled with the catalog's Kotlin (`org.jetbrains.kotlin.jvm` with the SAM-with-receiver plugin), not with `kotlin-dsl` and the Kotlin embedded in Gradle.
 - Shared conventions:
   - Android namespaces are derived from the project path (`:core:database` → `net.drehtuer.nextgallery.core.database`; `:app` → `net.drehtuer.nextgallery`).
-  - `compileSdk` 37 with `compileSdkMinor = 0` (platform `android-37.0`); AGP 9 compiles Kotlin itself (built-in Kotlin), so Android modules do not apply `org.jetbrains.kotlin.android`.
+  - `compileSdk` 37 with `compileSdkMinor = 2` (platform `android-37.2`); AGP 9 compiles Kotlin itself (built-in Kotlin), so Android modules do not apply `org.jetbrains.kotlin.android`.
   - Lint runs with `warningsAsErrors`; `config/lint/lint.xml` disables the "newer version available" checks and makes `HardcodedText` and `PluralsCandidate` errors.
   - The feature plugin fails the build if a `:feature:*` module declares a dependency on another `:feature:*` module.
   - Espresso is pinned to 3.7.0 for tests, because the version pulled in by Compose UI test calls an API removed in SDK 37.
-- The build environment is a devcontainer (`.devcontainer/`: JDK 21, Android SDK platform `android-37.0`, build-tools 36.0.0); CI builds inside the same image (`devcontainers/ci`).
+- The build environment is a devcontainer (`.devcontainer/`: JDK 21, Android SDK platform `android-37.2`, build-tools 36.0.0); CI builds inside the same image (`devcontainers/ci`).
 - **Release build**: R8 full mode with `isMinifyEnabled` and `isShrinkResources`; `app/proguard-rules.pro` holds the app's rules, explained there. Without `keystore.properties` the APK is unsigned. The `androidx.baselineprofile` plugin adds the `nonMinifiedRelease` and `benchmarkRelease` build types to `:app`, which use the debug key; they are for a device only.
 - **Licences**: the AboutLibraries Gradle plugin reads the POM files of what ships, writes `R.raw.aboutlibraries` in `:app` and fails the build on a licence outside `Apache-2.0`, `MIT`, `BSD-2-Clause` and `BSD-3-Clause`. `LicenceCatalog` in `:core:data` parses it for the licences screen; the plugin's runtime library is not used.
 - **Only visible on a device with the release build** (R8 can break what no build notices), so check each of these once with `benchmarkRelease`, or a signed release:
