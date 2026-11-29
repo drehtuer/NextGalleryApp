@@ -124,5 +124,4 @@ These need the Pixel 10a or an API 37 emulator (`./gradlew connectedDebugAndroid
 - detekt 2.0 is an alpha release, because detekt 1.23 does not work with AGP 9 (D18).
 - Espresso is pinned to 3.7.0 for tests; the version pulled in by Compose UI test calls an API removed in SDK 37.
 - `failOnNoDiscoveredTests` is disabled, because Hilt generates test sources even in test tasks that have no tests.
-- CI builds the devcontainer image on every run (about 6 minutes); caching the image would speed it up.
 - `IndexWorker` does not report progress yet; there is no indexing indicator in the UI, so the folder list briefly says "No photos in your folders" during the first scan.

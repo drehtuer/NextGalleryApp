@@ -24,7 +24,13 @@ jobs:
   build:
     needs: wrapper-validation
     runs-on: ubuntu-latest
+    # The same image as the devcontainer (D38), pinned to the same digest; Renovate updates both together.
+    container:
+      image: ghcr.io/drehtuer/android:latest@sha256:bb40dd3da627c901231473110385d357cda3fe8ed7f3a108c7dfb4d2df5d3e07
     env:
+      # Java takes user.home from /etc/passwd (/home/builder), not from $HOME (/github/home), so Gradle would use
+      # /home/builder/.gradle while setup-gradle caches $HOME/.gradle. Naming it makes both use the same directory.
+      GRADLE_USER_HOME: /home/builder/.gradle
       # Only whether the token exists; the token itself goes to the scan step alone. Forks have no secrets.
       HAS_SONAR_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
     steps:
@@ -33,20 +39,20 @@ jobs:
           # SonarCloud needs the history to detect new code and to attribute issues.
           fetch-depth: 0
 
-      # Builds inside the same devcontainer image as local development (.devcontainer/).
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
       # Instrumented tests are not run here; they run locally on an emulator or the Pixel 10a.
       # The release build shows what R8 refuses. Benchmarks need a device, so they are only compiled.
-      - name: Check and build in devcontainer
-        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3
-        with:
-          push: never
-          # The JaCoCo report task failed once without a clear cause, so coverage gets its own step with one retry.
-          # Tests run before it and are not retried, so this cannot hide a flaky test.
-          runCmd: >-
-            ./gradlew --continue --stacktrace
-            ktlintCheck detekt lint test :build-logic:convention:test :build-logic:settings:test assembleDebug assembleDebugAndroidTest
-            :app:assembleRelease :benchmark:compileBenchmarkReleaseKotlin
-            && (./gradlew --continue --stacktrace coverageReport || ./gradlew --continue --stacktrace coverageReport)
+      - name: Check and build
+        run: >-
+          ./gradlew --continue --stacktrace
+          ktlintCheck detekt lint test :build-logic:convention:test :build-logic:settings:test assembleDebug assembleDebugAndroidTest
+          :app:assembleRelease :benchmark:compileBenchmarkReleaseKotlin
+
+      # The JaCoCo report task failed once without a clear cause, so coverage gets its own step with one retry.
+      # Tests run in the step before and are not retried, so this cannot hide a flaky test.
+      - name: Coverage reports
+        run: ./gradlew --continue --stacktrace coverageReport || ./gradlew --continue --stacktrace coverageReport
 
       # Pull requests and main only: every pull request push also triggers a branch run with the same result.
       - name: SonarCloud scan

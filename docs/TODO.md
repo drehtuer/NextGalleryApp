@@ -475,4 +475,5 @@ _Depends on: Phases 1–9._
 - [x] All actions pinned to a commit SHA, the devcontainer base image to a digest.
 - [x] CodeQL config without `java/local-variable-is-never-read`; parentheses in `LocalNetworkPolicy`; the SHA-1/MD5 checksum finding dismissed.
 - [x] Version updates moved from Dependabot to Renovate (`renovate.json5`, D59), with the same groups, ignores and schedule; Dependabot alerts and security updates stay on.
+- [x] Build environment moved to the shared image `ghcr.io/drehtuer/android` (D38): the devcontainer uses it directly, and CI's build, release, CodeQL and dependency-submission jobs run in it as `container:` jobs instead of building the devcontainer with `devcontainers/ci` or installing JDK and SDK on the runner. Renovate moves its digest in one pull request.
 - [x] Update docs.

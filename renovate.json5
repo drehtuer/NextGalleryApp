@@ -37,14 +37,14 @@
       matchFileNames: ['.github/workflows/claude-review.yml'],
       enabled: false,
     },
-    // The devcontainer base image (eclipse-temurin), pinned by digest (D62): Renovate proposes new digests and
-    // minor versions. JDK 21 is required by Robolectric and the toolchain (D17, D38), so a new major JDK is not
-    // proposed - neither for the image nor for the `java-version` of actions/setup-java in the workflows
-    // (java-jdk). The Android SDK versions in the Dockerfile are updated by hand.
+    // The build image from drehtuer/BuildContainers (D38), pinned by digest in .devcontainer/devcontainer.json and in
+    // every workflow job that builds. It is rebuilt weekly; all its places move in one pull request, so the
+    // devcontainer and CI never run different images. Last, so the actions group above does not claim the workflow
+    // `container:` images.
     {
-      matchPackageNames: ['eclipse-temurin', 'java-jdk'],
-      matchUpdateTypes: ['major'],
-      enabled: false,
+      matchPackageNames: ['ghcr.io/drehtuer/**'],
+      groupName: 'build container',
+      enabled: true,
     },
   ],
 }

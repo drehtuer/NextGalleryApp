@@ -1,14 +1,12 @@
+// The shared Android build image (JDK 21, Android SDK) from drehtuer/BuildContainers, the same one CI runs in (D38).
+// Pinned by digest; Renovate proposes new digests together with the one in the workflows.
+// User, shared volumes and conventions: https://github.com/drehtuer/BuildContainers#using-an-image
 {
   "name": "NextGalleryApp",
-  "build": {
-    "dockerfile": "Dockerfile"
-  },
-  "remoteUser": "ubuntu",
-  "updateRemoteUserUID": true,
+  "image": "ghcr.io/drehtuer/android:latest@sha256:bb40dd3da627c901231473110385d357cda3fe8ed7f3a108c7dfb4d2df5d3e07",
+  "remoteUser": "builder",
   "mounts": [
-    "source=nextgallery-gradle-cache,target=/home/ubuntu/.gradle,type=volume"
-  ],
-  "containerEnv": {
-    "GRADLE_USER_HOME": "/home/ubuntu/.gradle"
-  }
+    "source=gradle-cache,target=/home/builder/.gradle,type=volume",
+    "source=android-user,target=/home/builder/.android,type=volume"
+  ]
 }

@@ -136,9 +136,9 @@ NextGalleryApp does not duplicate what the official Nextcloud Android app alread
 
 ## Building
 
-The build runs in a devcontainer ([.devcontainer/](.devcontainer/)) with JDK 21 and the Android SDK (API 37). CI uses the same image.
+The build runs in the shared Android build image `ghcr.io/drehtuer/android` ([BuildContainers](https://github.com/drehtuer/BuildContainers): JDK 21, Android SDK API 37), which the devcontainer ([.devcontainer/](.devcontainer/)) uses directly. CI builds in the same image, pinned to the same digest, so a CI failure can be reproduced in the devcontainer. The Gradle cache lives in the volume `gradle-cache`, shared with the other Android repositories.
 
-With the [Dev Containers CLI](https://github.com/devcontainers/cli) (or "Reopen in Container" in VS Code):
+From the host (a shell, or Claude Code running there), build through the [Dev Containers CLI](https://github.com/devcontainers/cli), or use "Reopen in Container" in VS Code; see [Building from the host](https://github.com/drehtuer/BuildContainers#building-from-the-host):
 
 ```bash
 devcontainer up --workspace-folder .
@@ -161,7 +161,7 @@ Before opening a pull request, run the checks CI runs (`ktlintFormat` fixes what
 
 CI sends the coverage and the code analysis to [SonarCloud](https://sonarcloud.io/project/overview?id=drehtuer_NextGalleryApp). This needs Automatic Analysis turned off in the SonarCloud project and a `SONAR_TOKEN` repository secret (see D41 in [DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md)).
 
-Two more workflows check security (D59, D60 in [DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md)). [security.yml](.github/workflows/security.yml) runs CodeQL on the Kotlin code and the workflows, sends the Gradle dependencies to GitHub's dependency graph, and runs a dependency review on pull requests. [scorecard.yml](.github/workflows/scorecard.yml) runs OpenSSF Scorecard. Renovate ([renovate.json5](renovate.json5)) proposes updates for Gradle, the actions and the devcontainer image every Monday and lists them in its dependency dashboard issue; Dependabot alerts and security updates stay on. The security results are under the repository's Security tab.
+Two more workflows check security (D59, D60 in [DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md)). [security.yml](.github/workflows/security.yml) runs CodeQL on the Kotlin code and the workflows, sends the Gradle dependencies to GitHub's dependency graph, and runs a dependency review on pull requests. [scorecard.yml](.github/workflows/scorecard.yml) runs OpenSSF Scorecard. Renovate ([renovate.json5](renovate.json5)) proposes updates for Gradle, the actions and the build image every Monday and lists them in its dependency dashboard issue; Dependabot alerts and security updates stay on. The security results are under the repository's Security tab.
 
 Instrumented tests do not run in CI. Run them on the host against an API 37 emulator or the Pixel 10a with `./gradlew connectedDebugAndroidTest` (this needs a local Android SDK).
 
@@ -192,7 +192,7 @@ The version comes from the nearest Git tag of the form `vMAJOR.MINOR.PATCH`: `v1
 
 ### Publishing a release
 
-Pushing a tag `vMAJOR.MINOR.PATCH` runs [.github/workflows/release.yml](.github/workflows/release.yml) (D61 in [DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md)). In the devcontainer image it builds the release APK, signed with the key from the `release` environment, and checks the signature with `apksigner`. It then attaches the APK, R8's mapping file and a `SHA256SUMS` file to a draft release, using the changelog section of that version as the release notes. Publishing the release is the last step, and then the documentation site is deployed. Releases are immutable once published, so a mistake needs a new version: a published release can't be changed and its tag can't be moved.
+Pushing a tag `vMAJOR.MINOR.PATCH` runs [.github/workflows/release.yml](.github/workflows/release.yml) (D61 in [DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md)). In the build image it builds the release APK, signed with the key from the `release` environment, and checks the signature with `apksigner`. It then attaches the APK, R8's mapping file and a `SHA256SUMS` file to a draft release, using the changelog section of that version as the release notes. Publishing the release is the last step, and then the documentation site is deployed. Releases are immutable once published, so a mistake needs a new version: a published release can't be changed and its tag can't be moved.
 
 1. Turn "Unreleased" in [CHANGELOG.md](docs/CHANGELOG.md) into a section `## <version>` and merge that to `main`.
 2. Tag the merge commit and push the tag:

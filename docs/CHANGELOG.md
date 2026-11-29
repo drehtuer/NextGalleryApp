@@ -10,6 +10,8 @@ tagging. The release workflow uses that section as the release notes, so it must
   KSP 2.3.14, which fixes the lost library symbols of 2.3.13 (google/ksp#3286).
 - Build: compiles against Android SDK 37.2 (`compileSdkMinor = 2`), which Compose 1.13 requires; minSdk and targetSdk
   stay 37.
+- Build: local and CI builds use the shared Android build image from drehtuer/BuildContainers (OpenJDK 21 instead of
+  Temurin 21). The app itself is unchanged.
 - Fixed: a remote image whose original failed to load stayed black; it now says so and offers "Try again".
 - Fixed: while the original loads without a size from the server, the progress said "x of 0 MB"; it now shows only the
   megabytes received.

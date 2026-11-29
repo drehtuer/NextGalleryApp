@@ -17,11 +17,17 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    # Same image as CI and local builds (D38), pinned to the same digest. It also has keytool (JDK), gh and apksigner.
+    container:
+      image: ghcr.io/drehtuer/android:latest@sha256:bb40dd3da627c901231473110385d357cda3fe8ed7f3a108c7dfb4d2df5d3e07
     # The signing secrets live in this environment, which only accepts v* tags.
     environment: release
     permissions:
       contents: write
     env:
+      # Java takes user.home from /etc/passwd (/home/builder), not from $HOME (/github/home), so Gradle would use
+      # /home/builder/.gradle while setup-gradle caches $HOME/.gradle. Naming it makes both use the same directory.
+      GRADLE_USER_HOME: /home/builder/.gradle
       TAG: ${{ github.ref_name }}
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -93,19 +99,12 @@ jobs:
             echo "keyPassword=${key_password//\\/\\\\}"
           } > keystore.properties
 
-      # Same image as CI and local builds (D38). The version comes from the tag; apksigner fails the step if the APK
-      # is not signed.
-      - name: Build and verify the signed APK in devcontainer
-        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3
-        env:
-          VERSION_TAG: ${{ github.ref_name }}
-        with:
-          push: never
-          env: VERSION_TAG
-          runCmd: >-
-            ./gradlew --stacktrace -PversionTag="$VERSION_TAG" :app:assembleRelease
-            && "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs
-            "app/build/outputs/nextgallery/release/NextGallery-${VERSION_TAG#v}.apk"
+      # The version comes from the tag; apksigner fails the step if the APK is not signed.
+      - name: Build and verify the signed APK
+        run: |
+          ./gradlew --stacktrace -PversionTag="$TAG" :app:assembleRelease
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs \
+            "app/build/outputs/nextgallery/release/NextGallery-$VERSION.apk"
 
       - name: Remove the signing configuration
         if: always()
