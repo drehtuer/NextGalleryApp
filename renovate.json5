@@ -1,0 +1,50 @@
+// Renovate version updates (D59). Dependabot alerts and security updates stay on in the repository settings and are
+// not grouped. Minor and patch updates are grouped into one pull request per ecosystem, so a week brings few PRs;
+// major updates come one by one, because they usually need code changes (AGP, Kotlin, Compose, Room, ...).
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['config:recommended'],
+  // Monday morning, in one window. The hosted app only runs every few hours, so the window is six hours wide.
+  timezone: 'Europe/Berlin',
+  schedule: ['* 0-5 * * 1'],
+  // The bump commits so far had no Conventional Commits prefix ("Bump the ... group"); keep it that way.
+  semanticCommits: 'disabled',
+  labels: ['dependencies'],
+  prConcurrentLimit: 10,
+  packageRules: [
+    // gradle/libs.versions.toml, the build-logic plugins and the Gradle wrapper. Renovate runs the wrapper task for
+    // a wrapper update, so gradle-wrapper.jar and the scripts move with gradle-wrapper.properties.
+    {
+      matchManagers: ['gradle', 'gradle-wrapper'],
+      matchUpdateTypes: ['minor', 'patch'],
+      groupName: 'gradle-minor-and-patch',
+    },
+    // Parallel in-process runs lose library symbols (google/ksp#3286); later versions are proposed again.
+    {
+      matchPackageNames: ['com.google.devtools.ksp'],
+      allowedVersions: '!/^2\\.3\\.13$/',
+    },
+    // Actions in .github/workflows/, including the SHA-pinned ones: Renovate rewrites the SHA and the version
+    // comment together.
+    {
+      matchManagers: ['github-actions'],
+      matchUpdateTypes: ['minor', 'patch', 'digest'],
+      groupName: 'actions-minor-and-patch',
+    },
+    // claude-review.yml is written by ansible-github, which puts its own action versions back on the next run.
+    // Its actions are updated in the template there.
+    {
+      matchFileNames: ['.github/workflows/claude-review.yml'],
+      enabled: false,
+    },
+    // The devcontainer base image (eclipse-temurin), pinned by digest (D62): Renovate proposes new digests and
+    // minor versions. JDK 21 is required by Robolectric and the toolchain (D17, D38), so a new major JDK is not
+    // proposed - neither for the image nor for the `java-version` of actions/setup-java in the workflows
+    // (java-jdk). The Android SDK versions in the Dockerfile are updated by hand.
+    {
+      matchPackageNames: ['eclipse-temurin', 'java-jdk'],
+      matchUpdateTypes: ['major'],
+      enabled: false,
+    },
+  ],
+}

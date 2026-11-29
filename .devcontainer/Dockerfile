@@ -1,6 +1,6 @@
 # Build environment for NextGalleryApp: JDK 21 + Android SDK (API 37).
 # Used locally as a devcontainer and in CI (devcontainers/ci), so both build the same way.
-# Pinned by digest (D62); Dependabot proposes new digests.
+# Pinned by digest (D62); Renovate proposes new digests.
 FROM eclipse-temurin:21-jdk-noble@sha256:06c1f157dacf6b68198bd9a4186dd4c34ef24e65d7bbbe2a0cf8e62571ad38c9
 
 ARG CMDLINE_TOOLS_VERSION=16111833
