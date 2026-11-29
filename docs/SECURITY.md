@@ -46,7 +46,8 @@ that need a rooted or already compromised device.
 
 ## How the code is checked
 
-- **Dependabot** reports known vulnerabilities in the dependencies and proposes updates (D59).
+- **Dependabot** reports known vulnerabilities in the dependencies and opens security updates; **Renovate** proposes the
+  regular version updates (D59).
 - **CodeQL** scans the Kotlin code and the GitHub Actions workflows on every pull request and every week. **OpenSSF
   Scorecard** rates the repository's practices (D60).
 - **Dependency floors** raise libraries that the build tools bring with known vulnerabilities to fixed versions (D62).

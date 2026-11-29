@@ -474,4 +474,5 @@ _Depends on: Phases 1–9._
 - [x] build-logic compiled with the catalog's Kotlin instead of `kotlin-dsl`'s embedded 2.4.10.
 - [x] All actions pinned to a commit SHA, the devcontainer base image to a digest.
 - [x] CodeQL config without `java/local-variable-is-never-read`; parentheses in `LocalNetworkPolicy`; the SHA-1/MD5 checksum finding dismissed.
+- [x] Version updates moved from Dependabot to Renovate (`renovate.json5`, D59), with the same groups, ignores and schedule; Dependabot alerts and security updates stay on.
 - [x] Update docs.
