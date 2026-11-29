@@ -1,9 +1,11 @@
 name: CI
 
-# Runs on every branch push (direct pushes and merges into main) and on pull requests.
+# Runs on pushes to main (direct pushes and merges) and on pull requests. Other branches are built through their
+# pull request only: with a push trigger on every branch, each push to a PR branch built the same commit twice, and
+# the parallel dependency downloads ran into Maven Central's rate limit (HTTP 429).
 on:
   push:
-    branches: ["**"]
+    branches: [main]
   pull_request:
 
 # A newer push to the same branch or PR cancels the run that is still in progress.
