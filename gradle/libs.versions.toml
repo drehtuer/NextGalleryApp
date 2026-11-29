@@ -1,6 +1,6 @@
 [versions]
 androidCompileSdk = "37"
-# Compose 1.13 (BOM 2026.11) needs compileSdk 37.1 or later; keep in sync with .devcontainer/Dockerfile and security.yml.
+# Compose 1.13 (BOM 2026.11) needs compileSdk 37.1 or later; the build image (drehtuer/BuildContainers) must have that platform.
 androidCompileSdkMinor = "2"
 androidMinSdk = "37"
 androidTargetSdk = "37"

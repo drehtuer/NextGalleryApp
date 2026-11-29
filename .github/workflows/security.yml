@@ -21,6 +21,13 @@ jobs:
   codeql:
     name: CodeQL (${{ matrix.language }})
     runs-on: ubuntu-latest
+    # The build image of CI and the devcontainer (D38), so CodeQL sees the same compiler and SDK as every other build.
+    container:
+      image: ghcr.io/drehtuer/android:latest@sha256:bb40dd3da627c901231473110385d357cda3fe8ed7f3a108c7dfb4d2df5d3e07
+    env:
+      # Java takes user.home from /etc/passwd (/home/builder), not from $HOME (/github/home), so Gradle would use
+      # /home/builder/.gradle while setup-gradle caches $HOME/.gradle. Naming it makes both use the same directory.
+      GRADLE_USER_HOME: /home/builder/.gradle
     permissions:
       security-events: write
     strategy:
@@ -40,18 +47,8 @@ jobs:
           build-mode: ${{ matrix.build-mode }}
           config-file: ./.github/codeql/codeql-config.yml
 
-      # CodeQL has to watch the Kotlin compiler, so this build runs on the runner, not in the devcontainer, and with
-      # the build cache, configuration cache and Kotlin daemon off: every source file must really be compiled.
-      - if: matrix.build-mode == 'manual'
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: "21"
-
-      - if: matrix.build-mode == 'manual'
-        name: Install Android SDK platform 37
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;36.0.0" > /dev/null
-
+      # CodeQL has to watch the Kotlin compiler, so this build runs with the build cache, configuration cache and Kotlin
+      # daemon off: every source file must really be compiled.
       - if: matrix.build-mode == 'manual'
         uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
@@ -73,18 +70,17 @@ jobs:
   dependency-submission:
     runs-on: ubuntu-latest
     if: github.event_name != 'schedule' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    # Resolving the build needs the JDK and the Android SDK; the build image has both (D38).
+    container:
+      image: ghcr.io/drehtuer/android:latest@sha256:bb40dd3da627c901231473110385d357cda3fe8ed7f3a108c7dfb4d2df5d3e07
+    env:
+      # Java takes user.home from /etc/passwd (/home/builder), not from $HOME (/github/home), so Gradle would use
+      # /home/builder/.gradle while setup-gradle caches $HOME/.gradle. Naming it makes both use the same directory.
+      GRADLE_USER_HOME: /home/builder/.gradle
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: "21"
-
-      - name: Install Android SDK platform 37
-        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" > /dev/null
 
       # Only what ships in the app is scoped 'runtime': the release runtime classpath of the Android modules and the
       # runtime classpath of the JVM modules, outside :benchmark and build-logic. Everything else (AGP, lint, detekt,
