@@ -136,7 +136,7 @@ NextGalleryApp does not duplicate what the official Nextcloud Android app alread
 
 ## Building
 
-The build runs in the shared Android build image `ghcr.io/drehtuer/android` ([BuildContainers](https://github.com/drehtuer/BuildContainers): JDK 21, Android SDK API 37), which the devcontainer ([.devcontainer/](.devcontainer/)) uses directly. CI builds in the same image, pinned to the same digest, so a CI failure can be reproduced in the devcontainer. The Gradle cache lives in the volume `gradle-cache`, shared with the other Android repositories.
+The build runs in the shared Android build image `ghcr.io/drehtuer/android` ([BuildContainers](https://github.com/drehtuer/BuildContainers): JDK 21, Android SDK API 37), which the devcontainer ([.devcontainer/](.devcontainer/)) uses directly. CI builds in the same image, pinned to the same digest, so a CI failure can be reproduced in the devcontainer. The Gradle cache lives in the volume `nextgallery-gradle`. It belongs to this repository alone: two containers sharing one Gradle home block each other's builds ([BuildContainers: cache volumes](https://github.com/drehtuer/BuildContainers#conventions-every-image-follows)).
 
 From the host (a shell, or Claude Code running there), build through the [Dev Containers CLI](https://github.com/devcontainers/cli), or use "Reopen in Container" in VS Code; see [Building from the host](https://github.com/drehtuer/BuildContainers#building-from-the-host):
 
