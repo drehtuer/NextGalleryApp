@@ -61,7 +61,7 @@ are described in [ARCHITECTURE.md](ARCHITECTURE.md); rationale and open question
   - [x] `./gradlew assembleDebug` succeeds and installs an empty-screen app. _Builds in the devcontainer and installs on the Pixel 10a._
 - [x] **0.5 Static analysis**
   - [x] `.editorconfig` with ktlint rules (`ktlint_code_style = android_studio`, Compose function naming allowed).
-  - [x] `config/detekt/detekt.yml` (baseline from defaults, Compose rule set if used), `detekt-baseline.xml` empty. _detekt 2.0.0-alpha.6 (see D18); no Compose rule set yet._
+  - [x] `config/detekt/detekt.yml` (baseline from defaults, Compose rule set if used), `detekt-baseline.xml` empty. _detekt 2.0 alpha (see D18); no Compose rule set yet._
   - [x] Android Lint config `lint.xml`, `warningsAsErrors` for new code; `abortOnError = true`. _`config/lint/lint.xml`, `warningsAsErrors` for all code._
 - [x] **0.5a Platform behaviour review** – go through the Android 15–17 behaviour changes for apps targeting SDK 37 (edge-to-edge, predictive back, package visibility for the Nextcloud app hand-off, media permission changes) and record anything that changes the plan in [DESIGN_DECISIONS.md](DESIGN_DECISIONS.md). _Recorded as D39 (local network permission) and D40; follow-up tasks added to Phases 7, 8 and 10._
 - [x] **0.6 CI** `.github/workflows/ci.yml`

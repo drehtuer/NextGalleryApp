@@ -3,3 +3,8 @@ naming:
   FunctionNaming:
     ignoreAnnotated:
       - Composable
+style:
+  StringShouldBeRawString:
+    # Tab-separated test data needs "\t"; a raw string could only hold invisible literal tabs.
+    ignoredCharacters:
+      - '\t'
