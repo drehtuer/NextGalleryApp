@@ -6,8 +6,10 @@ tagging. The release workflow uses that section as the release notes, so it must
 
 ## Unreleased
 
-- Updated: Compose BOM 2026.11.01 (Compose 1.13), Android Gradle plugin 9.5.2, Gradle 9.9.2, Robolectric 4.18.1 and
-  KSP 2.3.14, which fixes the lost library symbols of 2.3.13 (google/ksp#3286).
+- Updated: Compose BOM 2026.11.01 (Compose 1.13), Android Gradle plugin 9.5.3, Gradle 9.9.3, Lifecycle 2.11.1,
+  Robolectric 4.18.1 and KSP 2.3.14, which fixes the lost library symbols of 2.3.13 (google/ksp#3286).
+- Build: detekt 2.0.0-alpha.7. Its `StringShouldBeRawString` rule, now active by default, ignores `\t`, so
+  tab-separated test data stays readable.
 - Build: compiles against Android SDK 37.2 (`compileSdkMinor = 2`), which Compose 1.13 requires; minSdk and targetSdk
   stay 37.
 - Build: local and CI builds use the shared Android build image from drehtuer/BuildContainers (OpenJDK 21 instead of
