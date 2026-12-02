@@ -163,6 +163,8 @@ CI sends the coverage and the code analysis to [SonarCloud](https://sonarcloud.i
 
 Two more workflows check security (D59, D60 in [DESIGN_DECISIONS.md](docs/DESIGN_DECISIONS.md)). [security.yml](.github/workflows/security.yml) runs CodeQL on the Kotlin code and the workflows, sends the Gradle dependencies to GitHub's dependency graph, and runs a dependency review on pull requests. [scorecard.yml](.github/workflows/scorecard.yml) runs OpenSSF Scorecard. Renovate ([renovate.json5](renovate.json5)) proposes updates for Gradle, the actions and the build image every Monday and lists them in its dependency dashboard issue; Dependabot alerts and security updates stay on. The security results are under the repository's Security tab.
 
+[prek.yml](.github/workflows/prek.yml) runs the [prek](https://prek.j178.dev) hooks in `.pre-commit-config.yaml` on pull requests and on `main`: whitespace, merge markers, private keys, executable bits, and the syntax of YAML, JSON, TOML and XML files. `prek install` makes the same checks the local git hook; `prek run --all-files` reproduces the job.
+
 Instrumented tests do not run in CI. Run them on the host against an API 37 emulator or the Pixel 10a with `./gradlew connectedDebugAndroidTest` (this needs a local Android SDK).
 
 Benchmarks and the Baseline Profile need a real device with photos and an unlocked screen, also from the host: `./gradlew :benchmark:connectedBenchmarkReleaseAndroidTest` and `./gradlew :app:generateBaselineProfile`. The second writes files under `app/src/release/generated/`, which are then committed.
