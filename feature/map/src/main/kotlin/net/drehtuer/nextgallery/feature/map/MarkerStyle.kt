@@ -28,7 +28,7 @@ internal data class MarkerStyle(
     @param:ColorInt val halo: Int,
 )
 
-/** Draws the cover in a circle with a white border and the count in a pill at the top right (DESIGN.md). */
+/** Draws the cover in a circle with a white border and the count in a pill at the top right (DESIGN.adoc). */
 internal fun drawClusterMarker(style: MarkerStyle, cover: Bitmap?, countLabel: String): Bitmap {
     // The bitmap has room for the pill on every side, so that its centre stays the circle's centre.
     val overhang = style.pillHeightPx / 2
@@ -53,7 +53,7 @@ internal fun drawClusterMarker(style: MarkerStyle, cover: Bitmap?, countLabel: S
     return bitmap
 }
 
-/** A 20 dp accent disc with a 3 dp white ring on a 48 dp accent halo (DESIGN.md). */
+/** A 20 dp accent disc with a 3 dp white ring on a 48 dp accent halo (DESIGN.adoc). */
 internal fun drawLocationDot(style: MarkerStyle): Bitmap {
     val bitmap = createBitmap(style.haloSizePx, style.haloSizePx)
     val canvas = Canvas(bitmap)

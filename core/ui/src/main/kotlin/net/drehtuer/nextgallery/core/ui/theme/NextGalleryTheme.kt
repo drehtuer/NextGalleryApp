@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.sp
 import net.drehtuer.nextgallery.core.model.AccentColor
 import net.drehtuer.nextgallery.core.model.ThemeMode
 
-/** Spacing and sizes from DESIGN.md. */
+/** Spacing and sizes from DESIGN.adoc. */
 @Immutable
 data class NextGalleryDimensions(
     val spacingSmall: Dp = 8.dp,
@@ -111,7 +111,7 @@ object NextGalleryTheme {
         get() = LocalNextGalleryMapColors.current
 }
 
-/** App theme with the values from DESIGN.md (D22). Features must only use values from this theme. */
+/** App theme with the values from DESIGN.adoc (D22). Features must only use values from this theme. */
 @Composable
 fun NextGalleryTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

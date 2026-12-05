@@ -6,7 +6,7 @@ import net.drehtuer.nextgallery.core.ui.thumbnail.toThumbnail
 
 private const val MAX_EXACT_COUNT = 999
 
-/** The count on a marker (DESIGN.md). */
+/** The count on a marker (DESIGN.adoc). */
 internal fun clusterCountLabel(count: Int): String = if (count > MAX_EXACT_COUNT) "$MAX_EXACT_COUNT+" else "$count"
 
 /** "near Bolzano, 128 images", or "4 images" without a town. */

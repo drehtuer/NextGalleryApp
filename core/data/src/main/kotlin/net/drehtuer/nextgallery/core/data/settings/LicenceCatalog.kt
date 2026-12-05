@@ -10,7 +10,7 @@ import kotlinx.serialization.json.jsonPrimitive
 /** A library that ships in the app. [licences] holds SPDX identifiers such as `Apache-2.0`. */
 data class LibraryLicence(val id: String, val name: String, val version: String, val licences: List<String>)
 
-/** Reads the licence list that the build generates from the dependencies' POM files (ARCHITECTURE.md §11). */
+/** Reads the licence list that the build generates from the dependencies' POM files (ARCHITECTURE.adoc §11). */
 object LicenceCatalog {
     private const val LIBRARIES = "libraries"
     private const val ID = "uniqueId"

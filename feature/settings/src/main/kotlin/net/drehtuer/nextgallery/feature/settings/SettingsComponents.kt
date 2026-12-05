@@ -114,7 +114,7 @@ internal fun <T> SegmentedChoice(
 
 /**
  * The chosen segment in the accent. Material's default is `secondaryContainer`, which is the warning colour here
- * (DESIGN.md), so the chosen theme showed in brown.
+ * (DESIGN.adoc), so the chosen theme showed in brown.
  */
 @Composable
 internal fun segmentColors(): SegmentedButtonColors = SegmentedButtonDefaults.colors(

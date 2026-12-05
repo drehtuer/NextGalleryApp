@@ -10,7 +10,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.security.GeneralSecurityException
 
-/** Robolectric has no AndroidKeyStore provider (ARCHITECTURE.md §13.1). */
+/** Robolectric has no AndroidKeyStore provider (ARCHITECTURE.adoc §13.1). */
 @RunWith(AndroidJUnit4::class)
 class KeystoreSecretCipherTest {
     private val cipher = KeystoreSecretCipher(ApplicationProvider.getApplicationContext<Context>())

@@ -15,7 +15,7 @@ private const val FLINGS = 3
 
 /**
  * The app needs an added folder with some photos: the journeys cannot drive the system folder picker, so add one by
- * hand before running them (STATUS.md). Access is granted here, because a dialog would stop the journey.
+ * hand before running them (STATUS.adoc). Access is granted here, because a dialog would stop the journey.
  */
 internal fun MacrobenchmarkScope.grantPhotoAccess() {
     device.executeShellCommand("pm grant $packageName ${Manifest.permission.READ_MEDIA_IMAGES}")

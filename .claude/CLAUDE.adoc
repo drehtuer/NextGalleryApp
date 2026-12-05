@@ -1,0 +1,47 @@
+= NextGalleryApp – working rules
+
+Android gallery app (Kotlin, Jetpack Compose). Start with xref:../README.adoc[README.adoc]; design docs live in link:../docs/[docs/].
+
+[#git]
+== Git
+
+* Delete local branches once they are stale, i.e. merged into `main` or whose remote branch is gone
+(`git fetch --prune`, then `git branch -d <branch>`). Never delete unmerged work without asking.
+
+[#tests]
+== Tests
+
+* Always write unit tests for each function you add or change.
+* Keep unit tests simple: one behaviour per test, clear arrange/act/assert, no clever helpers.
+* Avoid test overlap: each behaviour is covered by exactly one test at the lowest layer that can verify it.
+Don't re-test a lower layer's logic from a higher layer; mock it instead.
+
+[#documentation]
+== Documentation
+
+* Keep documentation and code in sync. A change that alters behaviour, architecture, modules, dependencies or
+setup updates the affected docs in the same commit.
+* All documentation goes in `docs/`. Only `README.adoc` sits in the repository root; it is the entry point and
+links to the documents in `docs/`.
+* Documentation is AsciiDoc (`.adoc`). Markdown stays only where a tool requires it: `.claude/CLAUDE.md` (which
+imports this file), `docs/SECURITY.md` (GitHub only recognises a security policy by that name) and
+`.github/pull_request_template.md`. The site includes `docs/SECURITY.md` as it is, so it only uses Markdown that
+Asciidoctor also reads: `#` headings, `-` lists, `+**bold**+`, inline code and `<https://...>` links; no tables and no
+`+[text](url)+` links.
+* Diagrams are written in Mermaid, in `+[source,mermaid]+` blocks (the form GitHub draws).
+* Link between documents with `xref:`, e.g. `+xref:ARCHITECTURE.adoc#5-key-flows[...]+`, and use the explicit
+`+[#id]+` anchors above the headings. Inline code with AsciiDoc markup characters (`+*+`, `+_+`, `+<<+`, `+->+`, ...)
+is made literal with a plus sign inside each backtick, e.g. `+android.*+`, or the markup applies.
+* Version sections in `docs/CHANGELOG.adoc` become the release notes, converted to Markdown by `release.yml`:
+keep them to headings, lists, inline code and absolute `+https://...[text]+` links.
+* Check that the documentation site still builds (it runs on pull requests too):
+`npm ci --prefix .github/pages && .github/pages/build.sh`, in the devcontainer.
+
+[#key-documents]
+== Key documents
+
+* xref:../docs/ARCHITECTURE.adoc[docs/ARCHITECTURE.adoc] – modules, layers, data model, key flows.
+* xref:../docs/DESIGN_DECISIONS.adoc[docs/DESIGN_DECISIONS.adoc] – decisions taken and open questions.
+* xref:../docs/TODO.adoc[docs/TODO.adoc] – ordered implementation plan; tick items off as they are done.
+* xref:../docs/STATUS.adoc[docs/STATUS.adoc] – summary of the implementation state; update it with each phase.
+* xref:../docs/DESIGN.adoc[docs/DESIGN.adoc] – the delivered visual design: values, wording and states of every screen.

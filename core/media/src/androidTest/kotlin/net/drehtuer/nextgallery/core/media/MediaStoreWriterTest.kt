@@ -21,7 +21,7 @@ import org.junit.runner.RunWith
 import java.io.File
 
 /**
- * The real MediaStore provider (ARCHITECTURE.md §13.1). It only touches entries it inserted itself, in a folder of
+ * The real MediaStore provider (ARCHITECTURE.adoc §13.1). It only touches entries it inserted itself, in a folder of
  * its own, and deletes them afterwards. Confirming the system's overwrite dialog stays a manual check.
  */
 @RunWith(AndroidJUnit4::class)

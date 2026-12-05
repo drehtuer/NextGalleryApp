@@ -31,6 +31,12 @@
       matchUpdateTypes: ['minor', 'patch', 'digest'],
       groupName: 'actions-minor-and-patch',
     },
+    // Antora and mermaid.js for the documentation site (.github/pages/package.json, D58).
+    {
+      matchManagers: ['npm'],
+      matchUpdateTypes: ['minor', 'patch'],
+      groupName: 'docs-minor-and-patch',
+    },
     // claude-review.yml is written by ansible-github, which puts its own action versions back on the next run.
     // Its actions are updated in the template there.
     {

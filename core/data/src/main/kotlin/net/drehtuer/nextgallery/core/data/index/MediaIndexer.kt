@@ -11,7 +11,7 @@ import net.drehtuer.nextgallery.core.model.ScannedImage
 import javax.inject.Inject
 
 /**
- * Keeps the local index in sync with MediaStore (ARCHITECTURE.md §5.1): a full scan on first run or when the
+ * Keeps the local index in sync with MediaStore (ARCHITECTURE.adoc §5.1): a full scan on first run or when the
  * MediaStore version changed, otherwise only rows with a newer `GENERATION_MODIFIED`. Deletions are found by
  * comparing ID sets, because generation queries do not report them. Only the folders the user added are read: a volume
  * without one is not queried at all, its rows are just removed (D55).

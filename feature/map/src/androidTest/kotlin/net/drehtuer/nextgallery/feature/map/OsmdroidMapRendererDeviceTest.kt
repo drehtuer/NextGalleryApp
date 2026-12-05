@@ -18,7 +18,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.osmdroid.views.overlay.Marker
 
-/** `MapView` needs a real view hierarchy (ARCHITECTURE.md §13.1). Tiles need a network; the markers do not. */
+/** `MapView` needs a real view hierarchy (ARCHITECTURE.adoc §13.1). Tiles need a network; the markers do not. */
 @RunWith(AndroidJUnit4::class)
 class OsmdroidMapRendererDeviceTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()

@@ -16,7 +16,7 @@ fun remoteImageLoader(): ImageLoader = LocalRemoteImageLoader.current ?: Singlet
 
 /**
  * The key of a server image in the memory and disk caches. It contains the etag, so a changed file is loaded again
- * (ARCHITECTURE.md §9.2). Null [sizePx] is the original file.
+ * (ARCHITECTURE.adoc §9.2). Null [sizePx] is the original file.
  */
 fun remoteImageCacheKey(item: RemoteItem, sizePx: Int?): String =
     "remote:${item.fileId ?: item.path}:${item.etag.orEmpty()}:${sizePx ?: "original"}"

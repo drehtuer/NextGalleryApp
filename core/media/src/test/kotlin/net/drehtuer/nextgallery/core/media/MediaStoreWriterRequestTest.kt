@@ -39,7 +39,7 @@ import java.io.IOException
 
 /**
  * What the writer asks of MediaStore, against a stand-in provider: nothing here reaches a real gallery.
- * `MediaStoreWriterTest` checks on a device that the real provider accepts it (ARCHITECTURE.md §13.1).
+ * `MediaStoreWriterTest` checks on a device that the real provider accepts it (ARCHITECTURE.adoc §13.1).
  */
 @RunWith(AndroidJUnit4::class)
 class MediaStoreWriterRequestTest {

@@ -30,7 +30,7 @@ private const val REMOTE_DISK_CACHE_BYTES = 500L * 1024 * 1024
 internal const val REMOTE_DISK_CACHE_DIRECTORY = "remote_image_cache"
 
 /**
- * The Coil image loader for the local images (ARCHITECTURE.md §9.1). No crossfade: grids must stay fast while
+ * The Coil image loader for the local images (ARCHITECTURE.adoc §9.1). No crossfade: grids must stay fast while
  * scrolling. No service loader, because that would add a network fetcher without the app's certificate rules.
  */
 internal fun buildImageLoader(context: Context): ImageLoader = ImageLoader.Builder(context)

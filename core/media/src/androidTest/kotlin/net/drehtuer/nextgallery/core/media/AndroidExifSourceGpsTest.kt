@@ -20,7 +20,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** `setRequireOriginal` against the real MediaStore (ARCHITECTURE.md §13.1). */
+/** `setRequireOriginal` against the real MediaStore (ARCHITECTURE.adoc §13.1). */
 @RunWith(AndroidJUnit4::class)
 class AndroidExifSourceGpsTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()
