@@ -5,18 +5,16 @@
 NextGalleryApp is maintained by one person in their spare time. Only the latest release gets security fixes; older
 versions are not patched. Until the first release is tagged, fixes go into `main`.
 
-| Version | Supported |
-|---|---|
-| Latest release | Yes |
-| Older releases | No |
+- Latest release: supported
+- Older releases: not supported
 
 ## Reporting a vulnerability
 
 Please **do not open a public issue** for a security problem.
 
-Report it privately through GitHub instead: open the repository's
-[Security tab](https://github.com/drehtuer/NextGalleryApp/security) and choose **Report a vulnerability**
-(private vulnerability reporting). Only the maintainer can see the report.
+Report it privately through GitHub instead: open the repository's Security tab
+(<https://github.com/drehtuer/NextGalleryApp/security>) and choose **Report a vulnerability** (private vulnerability
+reporting). Only the maintainer can see the report.
 
 Please include:
 
@@ -36,7 +34,7 @@ What happens next:
 In scope are the app (`app/`, `core/`, `feature/`) and the build and release setup in this repository, in particular:
 
 - the Nextcloud sign-in and the stored app password (Login Flow v2, encryption with Tink and the Android Keystore);
-- TLS handling, including accepted self-signed certificates (D32 in [DESIGN_DECISIONS.adoc](DESIGN_DECISIONS.adoc));
+- TLS handling, including accepted self-signed certificates (D32 in DESIGN_DECISIONS.adoc);
 - parsing of untrusted data: images and their EXIF data, WebDAV responses from the server, map tiles;
 - data that leaves the device or reaches other apps: shares, the hand-off to the Nextcloud app, the URI grants.
 
