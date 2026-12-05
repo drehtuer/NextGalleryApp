@@ -9,7 +9,7 @@ data class GeoPoint(val latitude: Double, val longitude: Double) {
         require(longitude in -MAX_LONGITUDE..MAX_LONGITUDE) { "longitude out of range: $longitude" }
     }
 
-    /** As in DESIGN.md: "45.62° N, 10.68° E". */
+    /** As in DESIGN.adoc: "45.62° N, 10.68° E". */
     fun formatted(): String {
         val northSouth = if (latitude < 0) "S" else "N"
         val eastWest = if (longitude < 0) "W" else "E"

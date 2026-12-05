@@ -1,0 +1,23 @@
+{{!--
+  Replaces the empty partials/head-meta.hbs of Antora's default UI bundle. It turns the [source,mermaid] blocks into
+  diagrams, as GitHub does. mermaid.js is large, so it is only loaded on pages that have a diagram.
+--}}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var blocks = document.querySelectorAll('.listingblock code[data-lang="mermaid"]')
+    if (!blocks.length) return
+    blocks.forEach(function (code) {
+      var diagram = document.createElement('pre')
+      diagram.className = 'mermaid'
+      diagram.textContent = code.textContent
+      code.parentElement.replaceWith(diagram)
+    })
+    var script = document.createElement('script')
+    script.src = '{{{uiRootPath}}}/js/vendor/mermaid.min.js'
+    script.onload = function () {
+      window.mermaid.initialize({ startOnLoad: false })
+      window.mermaid.run({ querySelector: 'pre.mermaid' })
+    }
+    document.head.appendChild(script)
+  })
+</script>

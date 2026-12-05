@@ -6,7 +6,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 import net.drehtuer.nextgallery.core.model.DateSource
 
-/** Row of the `media` table: an indexed image (ARCHITECTURE.md §4.1). */
+/** Row of the `media` table: an indexed image (ARCHITECTURE.adoc §4.1). */
 @Entity(
     tableName = "media",
     indices = [

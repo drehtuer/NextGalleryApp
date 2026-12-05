@@ -1,0 +1,10 @@
+{
+  "name": "nextgallery-docs",
+  "private": true,
+  "description": "The documentation site generator (.github/pages/build.sh), pinned in package-lock.json and installed with `npm ci`.",
+  "devDependencies": {
+    "@antora/cli": "3.2.3",
+    "@antora/site-generator": "3.2.3",
+    "mermaid": "12.4.1"
+  }
+}

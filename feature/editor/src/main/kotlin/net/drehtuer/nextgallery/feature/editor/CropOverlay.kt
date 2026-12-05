@@ -144,7 +144,7 @@ fun AspectChips(
     }
 }
 
-/** The chosen ratio in the accent, as the active tool. Material's default is the warning colour here (DESIGN.md). */
+/** The chosen ratio in the accent, as the active tool. Material's default is the warning colour here (DESIGN.adoc). */
 @Composable
 internal fun aspectChipColors(): SelectableChipColors = FilterChipDefaults.filterChipColors(
     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,

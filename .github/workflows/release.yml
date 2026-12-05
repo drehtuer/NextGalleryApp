@@ -41,11 +41,17 @@ jobs:
           fi
           version="${TAG#v}"
           echo "VERSION=$version" >> "$GITHUB_ENV"
-          # The release notes are the changelog section "## <version>", up to the next section.
-          awk -v head="## $version" '$0 == head || index($0, head " ") == 1 { found = 1; next } /^## / { if (found) exit } found' \
-            docs/CHANGELOG.md > release-notes.md
+          # The release notes are the changelog section "== <version>", up to the next section. The changelog is
+          # AsciiDoc and GitHub shows release notes as Markdown, so the few constructs a section uses are rewritten:
+          # ids are dropped, and headings, list items, literal inline code and URL macros become their Markdown form.
+          awk -v head="== $version" '$0 == head || index($0, head " ") == 1 { found = 1; next } /^== / { if (found) exit } found' \
+            docs/CHANGELOG.adoc \
+            | sed -E -e '/^\[#[^]]*\]$/d' -e 's/^=== /### /' -e 's/^==== /#### /' \
+                -e 's/^\*\*\* /    - /' -e 's/^ ?\*\* /  - /' -e 's/^\* /- /' \
+                -e 's/`\+([^`]*)\+`/`\1`/g' -e 's#(https?://[^][[:space:]]+)\[([^]]*)\]#[\2](\1)#g' \
+            > release-notes.md
           if ! grep -q '[^[:space:]]' release-notes.md; then
-            echo "::error::docs/CHANGELOG.md has no section \"## $version\"."
+            echo "::error::docs/CHANGELOG.adoc has no section \"== $version\"."
             exit 1
           fi
           if [ "$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null)" = "false" ]; then

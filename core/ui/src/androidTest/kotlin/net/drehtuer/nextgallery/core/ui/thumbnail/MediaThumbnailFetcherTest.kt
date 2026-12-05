@@ -17,7 +17,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Runs against the real system thumbnail cache (ARCHITECTURE.md §13.1); the test app owns the image it inserts. */
+/** Runs against the real system thumbnail cache (ARCHITECTURE.adoc §13.1); the test app owns the image it inserts. */
 @RunWith(AndroidJUnit4::class)
 class MediaThumbnailFetcherTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()

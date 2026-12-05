@@ -32,8 +32,8 @@ const val REMOTE_THUMBNAIL_FAILED_TAG = "remote-thumbnail-failed"
 private const val OFFLINE_ALPHA = 0.6f
 
 /**
- * A grid cell with a server preview. [url] is null if the server has none; [offline] dims it (DESIGN.md). It merges no
- * semantics of its own: the clickable parent does, and a merge here would keep the name and the action in two nodes.
+ * A grid cell with a server preview. [url] is null if the server has none; [offline] dims it (DESIGN.adoc). It merges
+ * no semantics of its own: the clickable parent does, and a merge here would keep the name and the action in two nodes.
  */
 @Composable
 fun RemoteThumbnailCell(

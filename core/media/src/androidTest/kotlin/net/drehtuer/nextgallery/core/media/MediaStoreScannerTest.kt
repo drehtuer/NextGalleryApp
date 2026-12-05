@@ -21,7 +21,7 @@ import org.junit.runner.RunWith
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
-/** Runs against the real MediaStore (ARCHITECTURE.md §13.1); the test app owns the image it inserts. */
+/** Runs against the real MediaStore (ARCHITECTURE.adoc §13.1); the test app owns the image it inserts. */
 @RunWith(AndroidJUnit4::class)
 class MediaStoreScannerTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()

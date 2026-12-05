@@ -18,7 +18,7 @@ import net.drehtuer.nextgallery.core.model.edit.NormalizedPoint
 import net.drehtuer.nextgallery.core.model.edit.NormalizedRect
 import net.drehtuer.nextgallery.core.model.edit.PreviewImage
 
-/** The tools that stay active. Rotate and Scale are single actions (DESIGN.md). */
+/** The tools that stay active. Rotate and Scale are single actions (DESIGN.adoc). */
 enum class EditorTool { CROP, DRAW }
 
 sealed interface EditorMessage {

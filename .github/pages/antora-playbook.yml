@@ -1,0 +1,45 @@
+# Antora site definition for the documentation site (D58). Built by build.sh, published by
+# .github/workflows/pages.yml. Paths starting with ./ are relative to this file.
+#
+# The content source is a component that build.sh assembles under build/antora rather than the documentation
+# itself. Antora requires pages to live in modules/<name>/pages/; the pages here are README.adoc and docs/*.adoc,
+# which are read on GitHub as they are and are referred to by those paths in code comments. build.sh copies them
+# into Antora's layout instead of moving them to suit the tool (as ansible-drehtuer does).
+#
+# Antora requires the source to be a Git repository, so `url` is this repository and `start_path` points at the
+# generated directory inside its worktree. `branches: HEAD` makes Antora read the worktree, the only place the
+# generated files exist; they are never committed.
+site:
+  title: NextGalleryApp
+  start_page: nextgallery::index.adoc
+
+content:
+  sources:
+    - url: ./../..
+      start_path: build/antora
+      branches: HEAD
+      # No "Edit this Page" link: Antora would point it at the generated directory, which exists only during the
+      # build, and the pages don't map one to one to the sources (index.adoc is README.adoc).
+      edit_url: false
+
+ui:
+  bundle:
+    # Antora's default UI, fetched at build time. Its CSS and JS are copied into the site under _/, so the published
+    # pages reference no third party.
+    url: >-
+      https://gitlab.com/antora/antora-ui-default/-/jobs/artifacts/HEAD/raw/build/ui-bundle.zip?job=bundle-stable
+    snapshot: true
+  # Each entry replaces or adds one file of the bundle above; everything else still comes from upstream.
+  supplemental_files:
+    # The default UI's demo navbar (Home, Products, Services, Download, all href="#") is dropped.
+    - path: partials/header-content.hbs
+      contents: ./ui/partials/header-content.hbs
+    # Draws the Mermaid diagrams, which GitHub renders natively but Antora shows as source.
+    - path: partials/head-meta.hbs
+      contents: ./ui/partials/head-meta.hbs
+    # mermaid.js from package-lock.json, served with the site rather than from a CDN.
+    - path: js/vendor/mermaid.min.js
+      contents: ./node_modules/mermaid/dist/mermaid.min.js
+
+output:
+  dir: ./../../build/site

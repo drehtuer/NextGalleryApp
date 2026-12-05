@@ -16,7 +16,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.ByteArrayOutputStream
 
-/** `setRequireOriginal` against the real MediaStore (ARCHITECTURE.md §13.1). */
+/** `setRequireOriginal` against the real MediaStore (ARCHITECTURE.adoc §13.1). */
 @RunWith(AndroidJUnit4::class)
 class ContentResolverContentSourceDeviceTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()

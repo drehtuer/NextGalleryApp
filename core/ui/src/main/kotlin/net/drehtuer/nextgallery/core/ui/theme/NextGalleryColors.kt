@@ -1,4 +1,4 @@
-// This file is the table of colour values from DESIGN.md; naming each literal would add nothing.
+// This file is the table of colour values from DESIGN.adoc; naming each literal would add nothing.
 @file:Suppress("MagicNumber")
 
 package net.drehtuer.nextgallery.core.ui.theme
@@ -29,7 +29,7 @@ private fun darkRoles(accent: AccentColor) = when (accent) {
 }
 
 /**
- * The colour scheme for an accent (DESIGN.md). Roles the design does not name reuse the accent or a neutral, so that
+ * The colour scheme for an accent (DESIGN.adoc). Roles the design does not name reuse the accent or a neutral, so that
  * no Material default hue can show up. `secondaryContainer` is the design's warning colour, not a second accent.
  */
 fun nextGalleryColorScheme(accent: AccentColor, dark: Boolean): ColorScheme =
@@ -147,7 +147,7 @@ object NextGalleryOverlayColors {
     val cropFrame = Color.White
     val cropScrim = Color.Black.copy(alpha = 0.6f)
 
-    /** White, black, coral, orange, green and blue (DESIGN.md). */
+    /** White, black, coral, orange, green and blue (DESIGN.adoc). */
     val penColors = listOf(
         Color.White,
         Color.Black,

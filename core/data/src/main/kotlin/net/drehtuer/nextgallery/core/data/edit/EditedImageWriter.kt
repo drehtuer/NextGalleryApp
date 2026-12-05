@@ -19,7 +19,7 @@ import javax.inject.Inject
 /**
  * Renders an edit at full resolution and writes it to the gallery, without ever endangering an image: everything
  * before the commit only touches temporary files, and the commit itself always runs to its end
- * (ARCHITECTURE.md §5.4 and §8).
+ * (ARCHITECTURE.adoc §5.4 and §8).
  */
 class EditedImageWriter @Inject constructor(
     private val renderer: ImageRenderer,

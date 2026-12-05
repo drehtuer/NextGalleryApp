@@ -17,7 +17,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** The system dialogs only exist on a device (ARCHITECTURE.md §13.1); confirming them stays a manual check. */
+/** The system dialogs only exist on a device (ARCHITECTURE.adoc §13.1); confirming them stays a manual check. */
 @RunWith(AndroidJUnit4::class)
 class MediaStoreDeleterTest {
     private val context = ApplicationProvider.getApplicationContext<Context>()

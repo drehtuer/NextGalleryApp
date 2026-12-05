@@ -44,7 +44,7 @@ import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryViewerTheme
 import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 
-/** The editor is always black, like the viewer, so that the colours of the image can be judged (DESIGN.md). */
+/** The editor is always black, like the viewer, so that the colours of the image can be judged (DESIGN.adoc). */
 @Composable
 fun EditorScreen(state: EditorUiState, onEvent: (EditorEvent) -> Unit, modifier: Modifier = Modifier) {
     NextGalleryViewerTheme {

@@ -182,7 +182,7 @@ private val PEN_COLOR_NAMES = listOf(
     R.string.feature_editor_color_blue,
 )
 
-/** The track outside the value in the accent too. Material's default is the warning colour here (DESIGN.md). */
+/** The track outside the value in the accent too. Material's default is the warning colour here (DESIGN.adoc). */
 @Composable
 internal fun penWidthSliderColors(): SliderColors = SliderDefaults.colors(
     inactiveTrackColor = MaterialTheme.colorScheme.primaryContainer,

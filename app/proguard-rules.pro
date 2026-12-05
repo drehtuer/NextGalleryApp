@@ -1,7 +1,7 @@
 # App-specific R8 rules (full mode, see gradle.properties). R8 reports no missing classes for this app.
 # Most libraries ship their own rules, which end up in app/build/outputs/mapping/release/configuration.txt. The rules
 # here state what the app relies on at run time and can't be seen in a build, so that a library update can't drop one
-# unnoticed. docs/ARCHITECTURE.md §3.1 lists what to check on a device.
+# unnoticed. docs/ARCHITECTURE.adoc §3.1 lists what to check on a device.
 
 # Readable stack traces after retrace.
 -keepattributes SourceFile,LineNumberTable

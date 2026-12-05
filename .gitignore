@@ -36,3 +36,6 @@ captures/
 # OS
 .DS_Store
 Thumbs.db
+
+# Antora and mermaid.js for the documentation site (npm ci --prefix .github/pages)
+/.github/pages/node_modules/

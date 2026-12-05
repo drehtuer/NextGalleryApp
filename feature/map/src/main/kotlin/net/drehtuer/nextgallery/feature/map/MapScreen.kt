@@ -38,7 +38,7 @@ import net.drehtuer.nextgallery.core.ui.component.SelectionTopBar
 import net.drehtuer.nextgallery.core.ui.component.ShareAction
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
 
-/** The map itself comes through [map], because the real one needs a device (ARCHITECTURE.md §13.1). */
+/** The map itself comes through [map], because the real one needs a device (ARCHITECTURE.adoc §13.1). */
 @Composable
 fun MapScreen(
     state: MapUiState,
@@ -136,7 +136,7 @@ private fun MapCard(title: String, message: String, actions: @Composable () -> U
     }
 }
 
-/** Bottom right: zoom, my location, and the attribution in the corner below them (DESIGN.md). */
+/** Bottom right: zoom, my location, and the attribution in the corner below them (DESIGN.adoc). */
 @Composable
 private fun MapControls(onEvent: (MapEvent) -> Unit, modifier: Modifier) {
     val dimensions = NextGalleryTheme.dimensions

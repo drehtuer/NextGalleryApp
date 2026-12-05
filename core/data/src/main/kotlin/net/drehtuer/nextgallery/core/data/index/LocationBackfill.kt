@@ -14,7 +14,7 @@ import net.drehtuer.nextgallery.core.model.MediaItem
 import javax.inject.Inject
 
 /**
- * The second indexing pass (ARCHITECTURE.md §5.1): reads the GPS tags of images it has not looked at yet, in batches,
+ * The second indexing pass (ARCHITECTURE.adoc §5.1): reads the GPS tags of images it has not looked at yet, in batches,
  * so that an interrupted run continues where it stopped. Without `ACCESS_MEDIA_LOCATION` Android hides the location
  * in the file, so it does nothing and the images stay unscanned until the permission is granted. Several files are
  * read at once, because each read mostly waits for storage: on 50 000 images one at a time took over 5 minutes.
