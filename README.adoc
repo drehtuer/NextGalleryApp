@@ -27,7 +27,7 @@ ____
 * xref:docs/CHANGELOG.adoc[Changelog] – what changed in each version.
 * xref:docs/STATUS.adoc[Status] – what is implemented, what is next, and what still needs checking on the device.
 * xref:docs/DESIGN.adoc[Design] – the visual design: colours, type, dimensions, wording and states of every screen.
-* xref:docs/SECURITY.adoc[Security policy] – how to report a vulnerability, and how the code is checked.
+* link:docs/SECURITY.md[Security policy] – how to report a vulnerability, and how the code is checked.
 
 The documentation is also published as a website: https://drehtuer.github.io/NextGalleryApp/. It is rebuilt with every release.
 

@@ -24,7 +24,8 @@ setup updates the affected docs in the same commit.
 * All documentation goes in `docs/`. Only `README.adoc` sits in the repository root; it is the entry point and
 links to the documents in `docs/`.
 * Documentation is AsciiDoc (`.adoc`). Markdown stays only where a tool requires it: `.claude/CLAUDE.md` (which
-imports this file), `.github/SECURITY.md` (a pointer to `docs/SECURITY.adoc`) and `.github/pull_request_template.md`.
+imports this file), `docs/SECURITY.md` (GitHub only recognises a security policy by that name) and
+`.github/pull_request_template.md`.
 * Diagrams are written in Mermaid, in `+[source,mermaid]+` blocks (the form GitHub draws).
 * Link between documents with `xref:`, e.g. `+xref:ARCHITECTURE.adoc#5-key-flows[...]+`, and use the explicit
 `+[#id]+` anchors above the headings. Inline code with AsciiDoc markup characters (`+*+`, `+_+`, `+<<+`, `+->+`, ...)

@@ -6,7 +6,8 @@
 # and are rewritten in the copies only:
 #   - README.adoc becomes the start page index.adoc, so its xrefs into docs/ and the docs' xrefs to ../README.adoc
 #     point to pages of the same module.
-#   - Links to other repository files (LICENSE, workflows, .devcontainer/) point to GitHub at the built commit.
+#   - Links to other repository files (LICENSE, workflows, .devcontainer/, docs/SECURITY.md) point to GitHub at the
+#     built commit.
 #
 # Needs Node.js and the packages from package-lock.json: `npm ci --prefix .github/pages`.
 # Warnings fail the build, so a broken cross-reference or table stops it.
@@ -49,12 +50,13 @@ for doc in docs/*.adoc; do
   sed -E \
     -e 's#xref:\.\./README\.adoc#xref:index.adoc#g' \
     -e "s#link:\\.\\./([^][:space:]:]+)\\[#link:${blob}/\\1[#g" \
+    -e "s#link:([^][:space:]:]+)\\[#link:${blob}/docs/\\1[#g" \
     "$doc" > "$module/pages/$(basename "$doc")"
 done
 
 # The navigation: the start page, then the current state, the design documents, the plan and the rest. A page that is
 # not listed here is still added at the end, so a new document is never left out.
-order=(index STATUS ARCHITECTURE DESIGN DESIGN_DECISIONS TODO CHANGELOG SECURITY DESIGN_HANDOVER)
+order=(index STATUS ARCHITECTURE DESIGN DESIGN_DECISIONS TODO CHANGELOG DESIGN_HANDOVER)
 {
   for name in "${order[@]}"; do
     echo "* xref:$name.adoc[]"
