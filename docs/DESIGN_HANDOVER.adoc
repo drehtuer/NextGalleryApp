@@ -4,7 +4,7 @@ ____
 Historical: this is the original brief to Claude Design. The delivered design is xref:DESIGN.adoc[DESIGN.adoc], which replaces it, and this file is not kept up to date.
 ____
 
-The brief as sent: everything Claude Design needs to create the visual design of NextGallery. The app works today with a placeholder look. Your delivery replaces it (decision D22 in xref:DESIGN_DECISIONS.adoc[DESIGN_DECISIONS.adoc]).
+The brief as sent: everything Claude Design needs to create the visual design of NextGallery. The app works today with a placeholder look. Your delivery replaces it (decision D22, then in DESIGN_DECISIONS.adoc, now in link:../openspec/[openspec/]).
 
 [#the-app]
 == The app
@@ -210,7 +210,7 @@ There are no screenshots in this handover, because the only device holds a priva
 [#screens-still-to-come]
 == Screens still to come
 
-These do not exist yet. Designing them now avoids rework. Details are in xref:TODO.adoc[TODO.adoc].
+These do not exist yet. Designing them now avoids rework. Details were in TODO.adoc, now in the tasks of the OpenSpec changes in link:../openspec/[openspec/].
 
 |===
 | Phase | Screen | Needs from the design
@@ -301,4 +301,4 @@ All current icons are simple placeholders.
 [#how-your-delivery-is-applied]
 == How your delivery is applied
 
-Colours, typography, shapes and dimensions go into `NextGalleryTheme`, so that most of the design takes effect in one place. Screens only change where the design changes their layout (task 10.0 in xref:TODO.adoc[TODO.adoc]). This can happen at any time and does not have to wait for the later phases.
+Colours, typography, shapes and dimensions go into `NextGalleryTheme`, so that most of the design takes effect in one place. Screens only change where the design changes their layout (task 10.0 in TODO.adoc, now in link:../openspec/[openspec/]). This can happen at any time and does not have to wait for the later phases.

@@ -21,6 +21,9 @@ Temurin 21). The app itself is unchanged.
 * Fixed: while the original loads without a size from the server, the progress said "x of 0 MB"; it now shows only the
 megabytes received.
 * Docs: the documentation is AsciiDoc and the website is built with Antora; the diagrams are still Mermaid.
+* Docs: the plan and the design decisions moved into OpenSpec (`openspec/`). Each finished phase is an archived change
+with its proposal, design decisions and tasks, the open work is in active changes, and the specs describe what the app
+does. `docs/TODO.adoc` and `docs/DESIGN_DECISIONS.adoc` are gone; the website lists all design decisions.
 * Fixed: when the Nextcloud server didn't answer while the phone had a network, the folder said "You're offline"; it
 now says "Can't reach your server".
 

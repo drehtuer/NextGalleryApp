@@ -1,6 +1,6 @@
 name: Documentation
 
-# Publishes README.adoc and docs/ as the GitHub Pages site for each release, so the site always matches the latest
+# Publishes README.adoc, docs/ and openspec/ as the GitHub Pages site for each release, so the site always matches the latest
 # release (D58). release.yml calls it after publishing, because a release published by a workflow starts no other
 # workflow; a release published by hand starts it directly. It can also be started from the Actions tab (it then builds
 # the chosen branch or tag). Pull requests that change the documentation build the site without deploying it, so a
@@ -14,6 +14,7 @@ on:
     paths:
       - README.adoc
       - docs/**
+      - openspec/**
       - .github/pages/**
       - .github/workflows/pages.yml
 
