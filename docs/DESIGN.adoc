@@ -3,7 +3,7 @@
 Status: delivered by Claude Design (D22) and applied to all screens (task 10.0). This document is the handover for implementing the visual
 design: the main values `NextGalleryTheme` needs (the code adds a few small tokens, such as crop handle sizes), and the layout, wording and states of each screen that differs from stock
 Material 3. Behaviour and architecture stay in xref:ARCHITECTURE.adoc[ARCHITECTURE.adoc]; the decisions behind the new
-behaviour are D22, D34, D43–D47, D49–D51 and D55 in xref:DESIGN_DECISIONS.adoc[DESIGN_DECISIONS.adoc].
+behaviour are the design decisions D22, D34, D43–D47, D49–D51 and D55 (in link:../openspec/[openspec/]).
 
 Sources, for reference only (private claude.ai artifacts of the project owner; this document is complete without them):
 
@@ -547,7 +547,7 @@ virtual folder" or "Edit virtual folder": a "Name" field, "Show photos from" wit
 folder, and "Save", enabled with a name and at least one member. Back leaves it without saving.
 * Appearance: segmented Theme (System / Light / Dark) with "The photo viewer and the editor stay black in every
 theme.", segmented Grid columns (3 / 4 / 5) with a live two-row preview, and five 52 dp accent swatches (the chosen one
-with a check and a 3 dp ring), followed by "+++<Accent>+++. Colours buttons, selections and the scrollbar. Warning and error colours never change."+++</Accent>+++
+with a check and a 3 dp ring), followed by "`<Accent>`. Colours buttons, selections and the scrollbar. Warning and error colours never change."
 * About & licences: the app icon and "NextGallery", "Free software, GPL-3.0. No tracking.", "Version" with
 `BuildConfig.VERSION_NAME` and the build number, "Source code" linking to https://github.com/drehtuer/NextGalleryApp
 (opens the browser), "Open-source licences", and the note "Map data © OpenStreetMap contributors, available under the

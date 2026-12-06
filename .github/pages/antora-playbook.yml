@@ -22,6 +22,12 @@ content:
       # build, and the pages don't map one to one to the sources (index.adoc is README.adoc).
       edit_url: false
 
+asciidoc:
+  attributes:
+    # Antora hard-sets this to warn; soft-set it, so the OpenSpec pages, whose Markdown has no attributes, can skip a
+    # {name} such as the tile URL template {z}/{x}/{y}. Every other page still fails on a missing attribute.
+    attribute-missing: warn@
+
 ui:
   bundle:
     # Antora's default UI, fetched at build time. Its CSS and JS are copied into the site under _/, so the published

@@ -2,7 +2,7 @@
 
 Last updated: 2026-11-20
 
-Where the implementation stands against the plan in xref:TODO.adoc[TODO.adoc]. TODO.adoc has the detailed checklist; this page is the summary.
+Where the implementation stands. The plan is in OpenSpec (link:../openspec/[openspec/]): the phases below are archived changes with their detailed tasks, and the open work is in the active changes `verify-on-device`, `fast-scroll-performance`, `fdroid-distribution` and `timeline-density-levels`. This page is the summary.
 
 [#phases]
 == Phases
@@ -81,7 +81,7 @@ Where the implementation stands against the plan in xref:TODO.adoc[TODO.adoc]. T
 * The Timeline tab shows all images, newest first, grouped by day under month headers. The month header stays at the top and day headers scroll ("Today · Friday 6 November"). A date rail on the right shows the day in the middle of the screen with the days above and below, and its thumb can be dragged to jump.
 * Tapping a timeline image opens the viewer, which swipes through the whole timeline. Selecting works as in the folders, and the selection is shared with them.
 * The Map tab shows geotagged images as clusters that split on zoom, on OpenStreetMap tiles over HTTPS, with zoom 0–19 and a repeating world. It opens at the current location at zoom 8, or on the area with the most photos; without photo location access a card asks for it.
-* Locations are read in a second pass after indexing. Tapping a cluster opens a sheet named by the bundled GeoNames list ("Near Bolzano and 7 more places"), and tapping an image opens the viewer on that cluster. The viewer's details show "near +++<town>+++, +++<country>+++· coordinates". Settings has a Map row for the tile server.+++</country>++++++</town>+++
+* Locations are read in a second pass after indexing. Tapping a cluster opens a sheet named by the bundled GeoNames list ("Near Bolzano and 7 more places"), and tapping an image opens the viewer on that cluster. The viewer's details show "near `<town>`, `<country>` · coordinates". Settings has a Map row for the tile server.
 * Nextcloud: you sign in through the browser (Login Flow v2), so the app never sees your password; the app password is stored encrypted with Tink and the Android Keystore. The tab shows a login hint while logged out. Signed in, it browses folders with breadcrumbs and server previews, pull-to-refresh, an offline banner over the last loaded listing, and a session-ended banner.
 * The remote viewer shows the preview first, then the original with "Loading full image · x of y MB" (or "x MB" without a size from the server), and "Try again" if the original fails. Long-press or Select offers Move to folder..., Share and Delete. Moving and deleting offer Undo; name conflicts ask per file. If the server's trash bin is off or cannot be checked, Delete asks first and offers no Undo (D56). Share downloads to a temporary folder, then opens the share sheet.
 * Unknown or changed certificates show a warning; accepted ones are pinned per host and can be removed in Settings.

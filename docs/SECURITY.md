@@ -34,7 +34,7 @@ What happens next:
 In scope are the app (`app/`, `core/`, `feature/`) and the build and release setup in this repository, in particular:
 
 - the Nextcloud sign-in and the stored app password (Login Flow v2, encryption with Tink and the Android Keystore);
-- TLS handling, including accepted self-signed certificates (D32 in DESIGN_DECISIONS.adoc);
+- TLS handling, including accepted self-signed certificates (design decision D32, in `openspec/`);
 - parsing of untrusted data: images and their EXIF data, WebDAV responses from the server, map tiles;
 - data that leaves the device or reaches other apps: shares, the hand-off to the Nextcloud app, the URI grants.
 

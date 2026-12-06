@@ -24,10 +24,11 @@ setup updates the affected docs in the same commit.
 * All documentation goes in `docs/`. Only `README.adoc` sits in the repository root; it is the entry point and
 links to the documents in `docs/`.
 * Documentation is AsciiDoc (`.adoc`). Markdown stays only where a tool requires it: `.claude/CLAUDE.md` (which
-imports this file), `docs/SECURITY.md` (GitHub only recognises a security policy by that name) and
-`.github/pull_request_template.md`. The site includes `docs/SECURITY.md` as it is, so it only uses Markdown that
-Asciidoctor also reads: `#` headings, `-` lists, `+**bold**+`, inline code and `<https://...>` links; no tables and no
-`+[text](url)+` links.
+imports this file), `docs/SECURITY.md` (GitHub only recognises a security policy by that name), the OpenSpec files in
+`openspec/` and `.github/pull_request_template.md`. The site includes `docs/SECURITY.md` and the OpenSpec files as
+they are, so they only use Markdown that Asciidoctor also reads: `#` headings without skipping a level, `-` lists,
+`+**bold**+`, inline code, fenced code and `<https://...>` links; no tables, no `+[text](url)+` links and no raw
+HTML. Write each paragraph and list item on one line.
 * Diagrams are written in Mermaid, in `+[source,mermaid]+` blocks (the form GitHub draws).
 * Link between documents with `xref:`, e.g. `+xref:ARCHITECTURE.adoc#5-key-flows[...]+`, and use the explicit
 `+[#id]+` anchors above the headings. Inline code with AsciiDoc markup characters (`+*+`, `+_+`, `+<<+`, `+->+`, ...)
@@ -37,11 +38,27 @@ keep them to headings, lists, inline code and absolute `+https://...[text]+` lin
 * Check that the documentation site still builds (it runs on pull requests too):
 `npm ci --prefix .github/pages && .github/pages/build.sh`, in the devcontainer.
 
+[#planning]
+== Planning with OpenSpec
+
+* Work is planned as OpenSpec changes (`openspec` CLI, schema `spec-driven`; the `openspec-*` skills or `/opsx:*`
+commands). Start new work with a change in `openspec/changes/<name>/`: proposal, delta specs, design and tasks.
+* `openspec/specs/` describes what the app does now, one capability per spec. Specs are behaviour: no class names or
+libraries. Change them only through a change's delta specs, which `openspec archive` merges.
+* Tick tasks off in the change's `tasks.md` as they are done. Each task that adds code names its unit tests; each
+group updates the docs its work affects. Archive the change once all its tasks are done.
+* Design decisions are numbered D1, D2, ... and written as `### Dnn: <topic>` with `+**Gap:**+` and
+`+**Decision:**+` in the `design.md` of the change that makes them; take the next free number
+(`grep -rhoE '^### D[0-9]+' openspec | sort -V | tail -1`). Archived changes are history and are not edited: a
+change that revises a decision records a new one that names the decision it replaces (as D55 replaced D52).
+* Open device checks are in the change `verify-on-device` and in xref:../docs/STATUS.adoc#to-verify-on-the-device[STATUS.adoc].
+* Run `openspec validate --all --strict` before committing changes to `openspec/`.
+
 [#key-documents]
 == Key documents
 
 * xref:../docs/ARCHITECTURE.adoc[docs/ARCHITECTURE.adoc] – modules, layers, data model, key flows.
-* xref:../docs/DESIGN_DECISIONS.adoc[docs/DESIGN_DECISIONS.adoc] – decisions taken and open questions.
-* xref:../docs/TODO.adoc[docs/TODO.adoc] – ordered implementation plan; tick items off as they are done.
-* xref:../docs/STATUS.adoc[docs/STATUS.adoc] – summary of the implementation state; update it with each phase.
+* link:../openspec/[openspec/] – specs (`specs/`), and the changes with their design decisions and tasks
+(`changes/`, finished ones in `changes/archive/`).
+* xref:../docs/STATUS.adoc[docs/STATUS.adoc] – summary of the implementation state; update it with each change.
 * xref:../docs/DESIGN.adoc[docs/DESIGN.adoc] – the delivered visual design: values, wording and states of every screen.

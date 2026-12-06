@@ -1,6 +1,6 @@
 = NextGalleryApp – Architecture
 
-This document describes the architecture of the NextGalleryApp Android app. The product scope, feature list and roadmap live in the xref:../README.adoc[README]; the reasoning behind choices and open questions are in xref:DESIGN_DECISIONS.adoc[DESIGN_DECISIONS.adoc]; implementation steps are in xref:TODO.adoc[TODO.adoc].
+This document describes the architecture of the NextGalleryApp Android app. The product scope, feature list and roadmap live in the xref:../README.adoc[README]; the reasoning behind choices is in the design decisions, and the implementation steps are in the tasks, of the OpenSpec changes in link:../openspec/[openspec/].
 
 [#contents]
 == Contents
@@ -1555,7 +1555,7 @@ Targets (measured on the reference Pixel 10a, Android 17): warm start to first f
 * *Indexing*: projection limited to needed columns; batched transactions; EXIF read deferred to a second pass; ContentObserver debounced; incremental sync via generation numbers touches only changed rows.
 * *Map*: clustering computed on `Default` for the viewport only, from a lightweight `(id, lat, lon)` projection; recomputed on zoom/pan with debounce.
 * *Memory*: viewer limits decoded size to screen size except visible tiles; editor preview max 2048 px side.
-* *Baseline profiles* and Macrobenchmark are in `:benchmark` (cold start, folder grid scroll, timeline fast-scroll, viewer swipe), and release builds use R8 full mode. The profile in `app/src/release/generated/` was generated on the Pixel 10a; the measurements are in D63 (xref:DESIGN_DECISIONS.adoc[DESIGN_DECISIONS.adoc]).
+* *Baseline profiles* and Macrobenchmark are in `:benchmark` (cold start, folder grid scroll, timeline fast-scroll, viewer swipe), and release builds use R8 full mode. The profile in `app/src/release/generated/` was generated on the Pixel 10a; the measurements are in design decision D63 (link:../openspec/[openspec/]).
 * *StrictMode* logs main-thread disk and network use and leaks in debug builds (`enableStrictMode`, tag `StrictMode`). On the Pixel 10a it reports osmdroid's setup when the map opens (a `MapView` must be created on the main thread), DataStore checking for its file when the first screen that needs it is created, and an input stream Telephoto leaves open (`UriImageSource`). The Nextcloud HTTP clients are built on their first request (`NextcloudModule` in `:core:platform` hands the clients a `Lazy<NextcloudHttpModule>`, as `ImageLoaderModule` does for the remote Coil loader), not when a screen is created.
 * Compose stability: `UiState` classes are immutable data classes with read-only Kotlin collections; `@Immutable` is only used on the theme's classes. `kotlinx-collections-immutable` is in the version catalog but no module uses it.
 

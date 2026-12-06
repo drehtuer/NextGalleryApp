@@ -21,8 +21,8 @@ ____
 == Documentation
 
 * xref:docs/ARCHITECTURE.adoc[Architecture] – modules, layers, data model and key flows (Mermaid diagrams).
-* xref:docs/DESIGN_DECISIONS.adoc[Design decisions & open questions] – what has been decided and what is still open.
-* xref:docs/TODO.adoc[Implementation TODO] – ordered, step-by-step implementation plan.
+* link:openspec/specs/[Specifications] – what the app does, one OpenSpec spec per capability.
+* link:openspec/changes/[Changes] – the plan, as OpenSpec changes: the finished phases in `openspec/changes/archive/`, the open work in `openspec/changes/`. Each has a proposal, its design decisions and its tasks.
 * xref:docs/DESIGN_HANDOVER.adoc[Original design brief] – what Claude Design was asked for (historical).
 * xref:docs/CHANGELOG.adoc[Changelog] – what changed in each version.
 * xref:docs/STATUS.adoc[Status] – what is implemented, what is next, and what still needs checking on the device.
@@ -30,6 +30,8 @@ ____
 * link:docs/SECURITY.md[Security policy] – how to report a vulnerability, and how the code is checked.
 
 The documentation is also published as a website: https://drehtuer.github.io/NextGalleryApp/. It is rebuilt with every release.
+
+Work is planned with https://github.com/Fission-AI/OpenSpec[OpenSpec]: a change starts as a proposal with delta specs, a design and tasks in `openspec/changes/`, and is archived when its tasks are done, which merges its delta specs into `openspec/specs/`. Design decisions are numbered (D1–D63 so far) and kept in the `design.md` of the change that made them, as `### Dnn: <topic>`; `grep -rn '### D55:' openspec/` finds one, and the website lists them all.
 
 [#goals]
 == Goals
@@ -220,9 +222,9 @@ Before opening a pull request, run the checks CI runs (`ktlintFormat` fixes what
 
 `./gradlew coverageReport` writes the JaCoCo line and branch coverage reports (`build/reports/` in each module).
 
-CI sends the coverage and the code analysis to https://sonarcloud.io/project/overview?id=drehtuer_NextGalleryApp[SonarCloud]. This needs Automatic Analysis turned off in the SonarCloud project and a `SONAR_TOKEN` repository secret (see D41 in xref:docs/DESIGN_DECISIONS.adoc[DESIGN_DECISIONS.adoc]).
+CI sends the coverage and the code analysis to https://sonarcloud.io/project/overview?id=drehtuer_NextGalleryApp[SonarCloud]. This needs Automatic Analysis turned off in the SonarCloud project and a `SONAR_TOKEN` repository secret (see design decision D41).
 
-Two more workflows check security (D59, D60 in xref:docs/DESIGN_DECISIONS.adoc[DESIGN_DECISIONS.adoc]). link:.github/workflows/security.yml[security.yml] runs CodeQL on the Kotlin code and the workflows, sends the Gradle dependencies to GitHub's dependency graph, and runs a dependency review on pull requests. link:.github/workflows/scorecard.yml[scorecard.yml] runs OpenSSF Scorecard. Renovate (link:renovate.json5[renovate.json5]) proposes updates for Gradle, the actions and the build image every Monday and lists them in its dependency dashboard issue; Dependabot alerts and security updates stay on. The security results are under the repository's Security tab.
+Two more workflows check security (design decisions D59, D60). link:.github/workflows/security.yml[security.yml] runs CodeQL on the Kotlin code and the workflows, sends the Gradle dependencies to GitHub's dependency graph, and runs a dependency review on pull requests. link:.github/workflows/scorecard.yml[scorecard.yml] runs OpenSSF Scorecard. Renovate (link:renovate.json5[renovate.json5]) proposes updates for Gradle, the actions and the build image every Monday and lists them in its dependency dashboard issue; Dependabot alerts and security updates stay on. The security results are under the repository's Security tab.
 
 link:.github/workflows/prek.yml[prek.yml] runs the https://prek.j178.dev[prek] hooks in `.pre-commit-config.yaml` on pull requests and on `main`: whitespace, merge markers, private keys, executable bits, and the syntax of YAML, JSON, TOML and XML files. `prek install` makes the same checks the local git hook; `prek run --all-files` reproduces the job.
 
@@ -259,7 +261,7 @@ The version comes from the nearest Git tag of the form `vMAJOR.MINOR.PATCH`: `v1
 [#publishing-a-release]
 === Publishing a release
 
-Pushing a tag `vMAJOR.MINOR.PATCH` runs link:.github/workflows/release.yml[.github/workflows/release.yml] (D61 in xref:docs/DESIGN_DECISIONS.adoc[DESIGN_DECISIONS.adoc]). In the build image it builds the release APK, signed with the key from the `release` environment, and checks the signature with `apksigner`. It then attaches the APK, R8's mapping file and a `SHA256SUMS` file to a draft release, using the changelog section of that version as the release notes. Publishing the release is the last step, and then the documentation site is deployed. Releases are immutable once published, so a mistake needs a new version: a published release can't be changed and its tag can't be moved.
+Pushing a tag `vMAJOR.MINOR.PATCH` runs link:.github/workflows/release.yml[.github/workflows/release.yml] (design decision D61). In the build image it builds the release APK, signed with the key from the `release` environment, and checks the signature with `apksigner`. It then attaches the APK, R8's mapping file and a `SHA256SUMS` file to a draft release, using the changelog section of that version as the release notes. Publishing the release is the last step, and then the documentation site is deployed. Releases are immutable once published, so a mistake needs a new version: a published release can't be changed and its tag can't be moved.
 
 . Turn "Unreleased" in xref:docs/CHANGELOG.adoc[CHANGELOG.adoc] into a section `+== <version>+` and merge that to `main`.
 . Tag the merge commit and push the tag:
@@ -295,9 +297,9 @@ If a run fails before publishing, fix the cause and re-run the workflow; it repl
 [#documentation-site]
 === Documentation site
 
-The documentation is AsciiDoc: `README.adoc` and `docs/*.adoc`. Diagrams are Mermaid in `+[source,mermaid]+` blocks, which GitHub draws.
+The documentation is AsciiDoc: `README.adoc` and `docs/*.adoc`. Diagrams are Mermaid in `+[source,mermaid]+` blocks, which GitHub draws. The site also shows the OpenSpec specs and changes, which are Markdown, and a list of all design decisions.
 
-Publishing a GitHub release runs link:.github/workflows/pages.yml[.github/workflows/pages.yml], which builds `README.adoc` and `docs/` with https://antora.org[Antora] and deploys them to GitHub Pages; it can also be started by hand from the Actions tab. Pull requests that change the documentation build the site without deploying it, and any warning, such as a cross-reference to a missing page, fails the build. The site configuration and the build script are in link:.github/pages/[.github/pages/]; Antora and mermaid.js are pinned in its `package-lock.json`. The repository's Pages source must be "GitHub Actions", and the `github-pages` environment must allow the release tags (`+v*+`) as well as `main` (D58 in xref:docs/DESIGN_DECISIONS.adoc[DESIGN_DECISIONS.adoc]).
+Publishing a GitHub release runs link:.github/workflows/pages.yml[.github/workflows/pages.yml], which builds `README.adoc` and `docs/` with https://antora.org[Antora] and deploys them to GitHub Pages; it can also be started by hand from the Actions tab. Pull requests that change the documentation build the site without deploying it, and any warning, such as a cross-reference to a missing page, fails the build. The site configuration and the build script are in link:.github/pages/[.github/pages/]; Antora and mermaid.js are pinned in its `package-lock.json`. The repository's Pages source must be "GitHub Actions", and the `github-pages` environment must allow the release tags (`+v*+`) as well as `main` (design decision D58).
 
 To build the site locally, in the devcontainer (it has Node.js); the result is in `build/site/`:
 
@@ -310,4 +312,4 @@ npm ci --prefix .github/pages
 [#license]
 == License
 
-GNU General Public License v3.0 – see link:LICENSE[LICENSE] and xref:docs/DESIGN_DECISIONS.adoc[DESIGN_DECISIONS.adoc] (D27).
+GNU General Public License v3.0 – see link:LICENSE[LICENSE] and design decision D27.

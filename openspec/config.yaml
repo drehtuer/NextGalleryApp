@@ -1,0 +1,35 @@
+schema: spec-driven
+
+# Project context for OpenSpec artifacts. The working rules for people and agents are in .claude/CLAUDE.adoc; the
+# architecture is in docs/ARCHITECTURE.adoc.
+context: |
+  NextGalleryApp is an Android gallery app: Kotlin, Jetpack Compose with Material 3, Room, Hilt, licensed GPL-3.0,
+  without Google Play Services. It supports only Android 17 (API 37) and later; the reference device is a Pixel 10a.
+
+  Architecture (docs/ARCHITECTURE.adoc): MVVM with unidirectional data flow. Each screen has a @HiltViewModel that
+  exposes StateFlow<XxxUiState> and takes events through functions. Repositories are the single source of truth;
+  Room holds the local index. Layering inside a change: model, then domain logic and ports in :core:data (pure JVM),
+  then adapters (:core:database, :core:media, :core:platform), then ViewModel, then UI. Logic belongs in the pure JVM
+  modules (D25); adapters only map between the platform and model types. Feature modules depend only on core modules;
+  navigation between features is wired in :app.
+
+  Tests: every function gets a unit test; tests are simple, one behaviour each, and do not overlap. Tooling: JUnit 4,
+  MockK, Turbine, kotlinx-coroutines-test, Robolectric, in-memory Room, MockWebServer, Compose UI tests. CI runs the
+  JVM and Robolectric tests; instrumented tests (src/androidTest) are only for what Robolectric cannot do and run
+  locally on the Pixel 10a or an API 37 emulator.
+
+  Design decisions are numbered D1, D2, ... Each is a "### Dnn: <topic>" section in the design.md of the change that
+  made it; find one with `grep -rn '### D55:' openspec/`.
+
+  Write plain English with British spelling. The documentation site includes these Markdown files, so use only
+  headings (without skipping a level), "-" lists, checklists, bold, inline code, fenced code and <https://...>
+  autolinks: no tables, no [text](url) links, no raw HTML, and one line per paragraph or list item.
+
+rules:
+  design:
+    - 'Record each design decision as "### Dnn: <topic>" with a "**Gap:**" paragraph (what was unspecified or wrong) and a "**Decision:**" paragraph, using the next free number.'
+    - A decision that revises an earlier one names it (for example "replaces D52"); archived changes are not edited.
+  tasks:
+    - Each task that adds code names its unit tests, at the lowest layer that can verify the behaviour.
+    - Each group updates the docs its work affects (docs/ARCHITECTURE.adoc, docs/STATUS.adoc, README.adoc, the Unreleased section of docs/CHANGELOG.adoc).
+    - Checks that need the Pixel 10a or a Nextcloud server are their own tasks and say what to check.
