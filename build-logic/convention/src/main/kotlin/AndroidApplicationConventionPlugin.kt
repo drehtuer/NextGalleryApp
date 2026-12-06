@@ -28,6 +28,9 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
         val signing = releaseSigning()
         extensions.configure<ApplicationExtension> {
             configureAndroidCommon(this)
+            // The app is linted together with every module it depends on, so a finding that only shows once their
+            // manifests and resources are merged (a resource no module uses any more, say) is caught too.
+            lint.checkDependencies = true
             defaultConfig {
                 applicationId = Namespaces.ROOT
                 targetSdk = libs.intVersion("androidTargetSdk")
