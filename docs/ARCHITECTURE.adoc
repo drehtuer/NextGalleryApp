@@ -132,7 +132,7 @@ Rules:
 * Shared conventions:
  ** Android namespaces are derived from the project path (`:core:database` → `net.drehtuer.nextgallery.core.database`; `:app` → `net.drehtuer.nextgallery`).
  ** `compileSdk` 37 with `compileSdkMinor = 2` (platform `android-37.2`); AGP 9 compiles Kotlin itself (built-in Kotlin), so Android modules do not apply `org.jetbrains.kotlin.android`.
- ** Lint runs with `warningsAsErrors`; `config/lint/lint.xml` disables the "newer version available" checks and makes `HardcodedText` and `PluralsCandidate` errors.
+ ** Lint runs with `warningsAsErrors`; `config/lint/lint.xml` disables the "newer version available" checks and makes `HardcodedText` and `PluralsCandidate` errors. `:app` also sets `checkDependencies`, so its lint run analyses the modules it depends on together with it and catches what only shows across modules (an unused resource, for instance).
  ** The feature plugin fails the build if a `+:feature:*+` module declares a dependency on another `+:feature:*+` module.
  ** Espresso is pinned to 3.7.0 for tests, because the version pulled in by Compose UI test calls an API removed in SDK 37.
 * The build environment is the shared image `ghcr.io/drehtuer/android` (https://github.com/drehtuer/BuildContainers[BuildContainers]: JDK 21, Android SDK platforms 37.0–37.2, build-tools 36.0.0 and 37.0.0), used directly by the devcontainer. CI's build, release, CodeQL and dependency-submission jobs run in the same image as `container:` jobs, pinned to the same digest (D38).
