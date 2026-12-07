@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     # The build image of CI and the devcontainer (D38), so CodeQL sees the same compiler and SDK as every other build.
     container:
-      image: ghcr.io/drehtuer/android:latest@sha256:ee7c8b27b0dff35a4991ece6f6f922f0a85e0ec1b3206520d94995ff8210f967
+      image: ghcr.io/drehtuer/android:latest@sha256:43f5160e306e24306d4b2f04e5741ae8ee5114ed324a940dadcba45b053db1bd
     env:
       # Java takes user.home from /etc/passwd (/home/builder), not from $HOME (/github/home), so Gradle would use
       # /home/builder/.gradle while setup-gradle caches $HOME/.gradle. Naming it makes both use the same directory.
@@ -74,7 +74,7 @@ jobs:
     if: github.event_name != 'schedule' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     # Resolving the build needs the JDK and the Android SDK; the build image has both (D38).
     container:
-      image: ghcr.io/drehtuer/android:latest@sha256:ee7c8b27b0dff35a4991ece6f6f922f0a85e0ec1b3206520d94995ff8210f967
+      image: ghcr.io/drehtuer/android:latest@sha256:43f5160e306e24306d4b2f04e5741ae8ee5114ed324a940dadcba45b053db1bd
     env:
       # Java takes user.home from /etc/passwd (/home/builder), not from $HOME (/github/home), so Gradle would use
       # /home/builder/.gradle while setup-gradle caches $HOME/.gradle. Naming it makes both use the same directory.
