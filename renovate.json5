@@ -31,6 +31,12 @@
       matchPackageNames: ['com.google.devtools.ksp'],
       allowedVersions: '!/^2\\.3\\.13$/',
     },
+    // CodeQL (security.yml) only builds Kotlin below 2.4.30 (bundle 2.27.6); lift this once a newer bundle supports
+    // Kotlin 2.5. Covers the plugins and the compiler, not kotlinx.
+    {
+      matchPackageNames: ['/^org\\.jetbrains\\.kotlin[.:]/'],
+      allowedVersions: '<2.4.30',
+    },
     // Actions in .github/workflows/, including the SHA-pinned ones: Renovate rewrites the SHA and the version
     // comment together.
     {

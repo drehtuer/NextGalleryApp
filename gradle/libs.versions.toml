@@ -7,7 +7,8 @@ androidTargetSdk = "37"
 jvmToolchain = "21"
 
 agp = "9.5.3"
-kotlin = "2.5.0"
+# Below 2.4.30 until CodeQL supports newer Kotlin (bundle 2.27.6 does not); renovate.json5 holds it back.
+kotlin = "2.4.21"
 # Not 2.3.13: parallel in-process runs lose library symbols (google/ksp#3286); fixed in 2.3.14.
 ksp = "2.3.15"
 composeBom = "2026.12.00"
