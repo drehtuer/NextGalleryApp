@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     # Same image as CI and local builds (D38), pinned to the same digest. It also has keytool (JDK), gh and apksigner.
     container:
-      image: ghcr.io/drehtuer/android:latest@sha256:43f5160e306e24306d4b2f04e5741ae8ee5114ed324a940dadcba45b053db1bd
+      image: ghcr.io/drehtuer/android:latest@sha256:a41b00b17442e50f622faeda3d2f62a13bda4de1c26750aed68fe6d5c96a84c4
     # The signing secrets live in this environment, which only accepts v* tags.
     environment: release
     permissions:
