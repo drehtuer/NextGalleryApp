@@ -3,7 +3,7 @@
 // User, shared volumes and conventions: https://github.com/drehtuer/BuildContainers#using-an-image
 {
   "name": "NextGalleryApp",
-  "image": "ghcr.io/drehtuer/android:latest@sha256:43f5160e306e24306d4b2f04e5741ae8ee5114ed324a940dadcba45b053db1bd",
+  "image": "ghcr.io/drehtuer/android:latest@sha256:a41b00b17442e50f622faeda3d2f62a13bda4de1c26750aed68fe6d5c96a84c4",
   "remoteUser": "builder",
   "mounts": [
     "source=nextgallery-gradle,target=/home/builder/.gradle,type=volume",
