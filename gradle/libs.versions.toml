@@ -46,7 +46,7 @@ espresso = "3.7.0"
 
 jacoco = "0.8.16"
 detekt = "2.0.0-alpha.7"
-ktlintGradle = "14.2.0"
+ktlintGradle = "15.0.1"
 ktlint = "1.8.0"
 baselineprofile = "1.5.0"
 uiautomator = "2.4.1"
