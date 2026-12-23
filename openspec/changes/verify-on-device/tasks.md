@@ -55,3 +55,8 @@ All entries named below are in the list "To verify on the device" of `docs/STATU
 
 - [ ] 6.1 Checks on the device, see STATUS.adoc: with a real server, delete with the trash bin on (no dialog, Undo restores) and off (the "Delete permanently?" dialog, Cancel keeps the images, Delete removes them, no Undo).
   * STATUS.adoc entry: "Nextcloud, needs a real server: an accepted self-signed certificate ... delete with the trash bin on ... and off ... (D56)".
+
+## 7. Photos opened from camera apps (D65)
+
+- [ ] 7.1 Check on the device, see STATUS.adoc: tapping the last photo in a camera app that asks Android for a gallery offers NextGallery and opens the photo.
+  * STATUS.adoc entry: "Tapping the last photo in a camera app ...".

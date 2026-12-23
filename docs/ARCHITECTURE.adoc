@@ -250,7 +250,7 @@ Macrobenchmarks (`GalleryBenchmarks`), the Baseline Profile generator (`Baseline
 | `@HiltAndroidApp`; implements `Configuration.Provider` (HiltWorkerFactory) and `SingletonImageLoader.Factory` (Coil). Starts `AddedFolderObserver` and `UploadStateSyncObserver` in a scope not tied to an activity, and clears `RemoteShareCache` (D48).
 
 | `MainActivity`
-| Single activity, edge-to-edge, applies the theme mode, accent and grid columns from `MainViewModel` to `NextGalleryTheme` and the system bars, and hosts `NextGalleryAppContent`. An `ACTION_VIEW` intent with an `+image/*+` content URI (`externalImageUri()`) shows `ExternalImageScreen` instead. `ACTION_SEND` is not received.
+| Single activity, edge-to-edge, applies the theme mode, accent and grid columns from `MainViewModel` to `NextGalleryTheme` and the system bars, and hosts `NextGalleryAppContent`. An `ACTION_VIEW` or camera review intent (D65) with an `+image/*+` content URI (`externalImageUri()`) shows `ExternalImageScreen` instead. `ACTION_SEND` is not received.
 
 | `MainViewModel`
 | `MainUiState`: the media access level and the appearance settings. On the first resume it calls `IndexScheduler.onAppStart` and `EditRepository.cleanupPending`, later `onAccessChanged`; it runs `IndexScheduler.observeMediaChanges()` while access is not denied.
@@ -967,7 +967,7 @@ sequenceDiagram
 * The viewer pages through the same paged list as the grid (`MediaSource`), so the pager knows its size from the placeholders, items are loaded per page, and deleted images disappear through Room invalidation. If an image disappears, the next one takes its place; if none are left, the viewer closes. `ViewerRoute(mediaId, bucketId, mapBounds, bucketIds)` picks the source: `mapBounds` set → `MediaSource.Map`, else `bucketIds` set → `VirtualFolder`, else `bucketId` set → `Folder`, else `Timeline`. Server images use `RemoteViewerRoute(path)` in `:feature:remote`.
 * The adjacent pages are composed ahead (`beyondViewportPageCount = 1`), so Coil loads them before they are swiped to; full-resolution tiles only for the visible page.
 * The viewer always uses `NextGalleryViewerTheme`, hides the bottom bar, and hides the system bars together with its controls.
-* Another app can open an image (`ACTION_VIEW` with an `+image/*+` content URI). `ExternalImageScreen` then shows just that image with zooming: it need not be in the index, and no media permission is needed.
+* Another app can open an image (`ACTION_VIEW` with an `+image/*+` content URI), and so can a camera app that asks to review the last photo (`MediaStore.ACTION_REVIEW` or the unofficial `com.android.camera.action.REVIEW`, D65). Pixel Camera reportedly opens Google Photos by its package name, so it cannot open NextGallery. `ExternalImageScreen` then shows just that image with zooming: it need not be in the index, and no media permission is needed.
 * Share uses `Intent.ACTION_SEND`/`ACTION_SEND_MULTIPLE` with MediaStore content URIs and `FLAG_GRANT_READ_URI_PERMISSION`.
 
 [#5-4-editing-and-saving]
@@ -1341,7 +1341,7 @@ Rules:
 * The viewer, the editor and the selection overview are opened from several tabs, so they sit directly in the root graph (`sharedScreens` in `:app`) and hide the bottom navigation. The Folders, Map, Nextcloud and settings screens are nested graphs, so a tab stays selected and keeps its back stack; the settings graph hides the bottom navigation as well. The map's cluster sheet is part of the map screen, not a route.
 * Route arguments carry only IDs/paths, never full objects. A map cluster is passed as its bounds (`GeoBounds.encode()`), which hold exactly its images, so no list of IDs has to travel.
 * Feature screens receive navigation lambdas (for example `+folderGridScreen(onOpenViewer: (id: MediaId, bucketId: Long?, virtualBucketIds: List<Long>?) -> Unit, …)+`) instead of a `NavController`.
-* `ACTION_VIEW` of an image opens `ExternalImageScreen` instead of the navigation graph (see 5.3).
+* `ACTION_VIEW` or a camera review intent of an image opens `ExternalImageScreen` instead of the navigation graph (see 5.3).
 
 [#7-state-management]
 == 7. State management

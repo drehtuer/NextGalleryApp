@@ -9,6 +9,8 @@ use absolute links there, as cross-references don't work in the release notes.
 [#unreleased]
 == Unreleased
 
+* New: camera apps that ask Android for a gallery can open the last photo in NextGallery. Pixel Camera reportedly always
+opens Google Photos, so it is not among them.
 * Updated: Compose BOM 2026.12.00 (Compose 1.13), Android Gradle plugin 9.5.3, Gradle 9.9.3, Lifecycle 2.11.1,
 Robolectric 4.18.1, Hilt 2.61, MockK 1.14.13 and KSP 2.3.15 (2.3.14 fixed the lost library symbols of 2.3.13,
 google/ksp#3286). Kotlin stays 2.4.21 until CodeQL supports 2.5.
