@@ -77,7 +77,7 @@ Where the implementation stands. The plan is in OpenSpec (link:../openspec/[open
 * Tapping an image opens the full-screen viewer: swipe between images, pinch or double-tap to zoom, tap to show or hide the controls, and an info sheet with the date, size, resolution, location and camera values.
 * Long-press selects images, which works across folders. The selection bar shows the total and offers select all, clear, share, delete and an overview of the selection, where images the current folder cannot show are greyed out.
 * Delete moves images to the system trash after the system's confirmation, with an undo option. Share uses the Android share sheet.
-* Other apps can open an image in NextGallery ("Open with"). This shows only the zoomable image.
+* Other apps can open an image in NextGallery ("Open with"), and camera apps that ask Android for a gallery can open the last photo (D65). This shows only the zoomable image.
 * The Timeline tab shows all images, newest first, grouped by day under month headers. The month header stays at the top and day headers scroll ("Today · Friday 6 November"). A date rail on the right shows the day in the middle of the screen with the days above and below, and its thumb can be dragged to jump.
 * Tapping a timeline image opens the viewer, which swipes through the whole timeline. Selecting works as in the folders, and the selection is shared with them.
 * The Map tab shows geotagged images as clusters that split on zoom, on OpenStreetMap tiles over HTTPS, with zoom 0–19 and a repeating world. It opens at the current location at zoom 8, or on the area with the most photos; without photo location access a card asks for it.
@@ -125,6 +125,7 @@ These need the Pixel 10a or an API 37 emulator (`./gradlew connectedDebugAndroid
 * [ ] Share one and several images, e.g. to a mail or messenger app.
 * [ ] Selection overview: images of other folders are greyed out; tapping removes an image; actions apply to the whole selection.
 * [ ] "Open with" from a file manager opens the image, also without media permission.
+* [ ] Tapping the last photo in a camera app that asks Android for a gallery (e.g. Open Camera, not Pixel Camera) offers NextGallery and opens the photo (D65).
 * [ ] Design: colours and text are readable in light and dark theme; the new icons look right; the selection ring and check are clear over light and dark photos.
 * [ ] Settings persist after a force stop; forced Light and Dark look right, including the status bar icons; the viewer stays black.
 * [ ] Columns change in the folder grid and selection overview, also in landscape; accent swatches look right in both themes.

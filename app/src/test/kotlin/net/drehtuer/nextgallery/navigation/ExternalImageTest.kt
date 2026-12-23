@@ -2,6 +2,7 @@ package net.drehtuer.nextgallery.navigation
 
 import android.app.Application
 import android.content.Intent
+import android.provider.MediaStore
 import androidx.core.net.toUri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.assertEquals
@@ -19,6 +20,20 @@ class ExternalImageTest {
     @Test
     fun externalImageUri_viewOfContentImage_returnsUri() {
         assertEquals("content://files/1", view("content://files/1", "image/jpeg").externalImageUri())
+    }
+
+    @Test
+    fun externalImageUri_reviewOfContentImage_returnsUri() {
+        val intent = view("content://files/1", "image/jpeg").setAction(MediaStore.ACTION_REVIEW)
+
+        assertEquals("content://files/1", intent.externalImageUri())
+    }
+
+    @Test
+    fun externalImageUri_cameraReviewOfContentImage_returnsUri() {
+        val intent = view("content://files/1", "image/jpeg").setAction(ACTION_CAMERA_REVIEW)
+
+        assertEquals("content://files/1", intent.externalImageUri())
     }
 
     @Test
