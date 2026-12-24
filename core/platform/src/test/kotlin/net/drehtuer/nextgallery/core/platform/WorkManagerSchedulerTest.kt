@@ -10,13 +10,13 @@ import androidx.work.WorkManager
 import io.mockk.mockk
 import io.mockk.slot
 import io.mockk.verify
+import java.util.concurrent.TimeUnit
 import net.drehtuer.nextgallery.core.data.index.IndexMode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.util.concurrent.TimeUnit
 
 @RunWith(AndroidJUnit4::class)
 class WorkManagerSchedulerTest {

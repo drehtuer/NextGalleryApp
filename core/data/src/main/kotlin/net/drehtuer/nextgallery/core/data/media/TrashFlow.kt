@@ -1,9 +1,9 @@
 package net.drehtuer.nextgallery.core.data.media
 
+import javax.inject.Inject
 import net.drehtuer.nextgallery.core.common.AppResult
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.TrashEffect
-import javax.inject.Inject
 
 /**
  * The steps of moving images to the system trash, shared by all screens with a delete action: request,

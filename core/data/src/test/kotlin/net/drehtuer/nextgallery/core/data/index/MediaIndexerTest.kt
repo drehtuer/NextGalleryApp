@@ -2,6 +2,7 @@ package net.drehtuer.nextgallery.core.data.index
 
 import io.mockk.every
 import io.mockk.mockk
+import java.time.LocalDate
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import net.drehtuer.nextgallery.core.data.fakes.FakeClock
@@ -21,7 +22,6 @@ import net.drehtuer.nextgallery.core.model.UserSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.LocalDate
 
 class MediaIndexerTest {
     private val scanSource = FakeMediaScanSource()

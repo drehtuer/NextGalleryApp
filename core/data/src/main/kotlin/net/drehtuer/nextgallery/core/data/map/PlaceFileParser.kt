@@ -1,7 +1,7 @@
 package net.drehtuer.nextgallery.core.data.map
 
-import net.drehtuer.nextgallery.core.model.Place
 import java.util.Locale
+import net.drehtuer.nextgallery.core.model.Place
 
 /** Reads the bundled place list: tab-separated name, country code, latitude, longitude, population. */
 object PlaceFileParser {

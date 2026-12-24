@@ -1,13 +1,13 @@
 package net.drehtuer.nextgallery.core.data.timeline
 
 import app.cash.turbine.test
+import java.time.LocalDate
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import net.drehtuer.nextgallery.core.data.fakes.FakeTimelineStore
 import net.drehtuer.nextgallery.core.model.DayCount
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import java.time.LocalDate
 
 class DefaultTimelineRepositoryTest {
     private val store = FakeTimelineStore()

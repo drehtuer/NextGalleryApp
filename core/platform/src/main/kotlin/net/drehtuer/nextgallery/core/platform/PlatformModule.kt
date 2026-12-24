@@ -8,6 +8,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import java.io.File
+import javax.inject.Singleton
 import net.drehtuer.nextgallery.core.common.Clock
 import net.drehtuer.nextgallery.core.common.DefaultDispatcherProvider
 import net.drehtuer.nextgallery.core.common.DispatcherProvider
@@ -17,8 +19,6 @@ import net.drehtuer.nextgallery.core.data.index.WorkScheduler
 import net.drehtuer.nextgallery.core.data.map.LocationProvider
 import net.drehtuer.nextgallery.core.data.map.PlaceSource
 import net.drehtuer.nextgallery.core.data.settings.SettingsDataSource
-import java.io.File
-import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)

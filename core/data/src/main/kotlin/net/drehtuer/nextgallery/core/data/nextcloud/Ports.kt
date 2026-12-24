@@ -1,8 +1,8 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
+import java.io.File
 import kotlinx.coroutines.flow.Flow
 import net.drehtuer.nextgallery.core.model.RemoteItem
-import java.io.File
 
 /** Encryption for the stored account. `:core:platform` implements it with Tink and the Android Keystore (D11). */
 interface SecretCipher {

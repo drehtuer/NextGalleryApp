@@ -1,13 +1,13 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
-import okhttp3.ConnectionSpec
-import okhttp3.OkHttpClient
 import java.security.KeyStore
 import java.util.concurrent.TimeUnit
 import javax.net.ssl.HostnameVerifier
 import javax.net.ssl.SSLContext
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
+import okhttp3.ConnectionSpec
+import okhttp3.OkHttpClient
 
 /** [allowCleartext] is only true in debug builds (D19). */
 data class NextcloudHttpConfig(val userAgent: String, val allowCleartext: Boolean)

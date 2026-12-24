@@ -1,11 +1,11 @@
 package net.drehtuer.nextgallery.core.data.index
 
+import java.time.LocalDateTime
+import java.time.ZoneOffset
 import net.drehtuer.nextgallery.core.model.RawExif
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.LocalDateTime
-import java.time.ZoneOffset
 
 class ExifDateParserTest {
     private val parser = ExifDateParser()

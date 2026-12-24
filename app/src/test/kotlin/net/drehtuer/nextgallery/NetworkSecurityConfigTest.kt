@@ -1,9 +1,9 @@
 package net.drehtuer.nextgallery
 
+import java.io.File
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.File
 
 /** Reads the file of the release build directly, because tests run against the debug build's resources (D19). */
 class NetworkSecurityConfigTest {

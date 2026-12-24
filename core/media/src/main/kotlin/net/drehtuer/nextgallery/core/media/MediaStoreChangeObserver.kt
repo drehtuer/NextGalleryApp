@@ -4,11 +4,11 @@ import android.content.Context
 import android.database.ContentObserver
 import android.provider.MediaStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import net.drehtuer.nextgallery.core.data.index.MediaChangeSource
-import javax.inject.Inject
 
 class MediaStoreChangeObserver @Inject constructor(@param:ApplicationContext private val context: Context) :
     MediaChangeSource {

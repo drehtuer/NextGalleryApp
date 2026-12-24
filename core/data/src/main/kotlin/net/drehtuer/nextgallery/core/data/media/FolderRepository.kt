@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.data.media
 
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -9,7 +10,6 @@ import net.drehtuer.nextgallery.core.data.settings.SettingsRepository
 import net.drehtuer.nextgallery.core.model.Folder
 import net.drehtuer.nextgallery.core.model.VirtualFolder
 import net.drehtuer.nextgallery.core.model.VirtualFolderSummary
-import javax.inject.Inject
 
 interface FolderRepository {
     fun observeFolders(): Flow<List<Folder>>

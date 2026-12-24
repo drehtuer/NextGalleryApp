@@ -4,8 +4,8 @@ import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
 import dagger.hilt.android.qualifiers.ApplicationContext
-import net.drehtuer.nextgallery.core.data.access.MediaPermissionSource
 import javax.inject.Inject
+import net.drehtuer.nextgallery.core.data.access.MediaPermissionSource
 
 class AndroidMediaPermissionSource @Inject constructor(@param:ApplicationContext private val context: Context) :
     MediaPermissionSource {

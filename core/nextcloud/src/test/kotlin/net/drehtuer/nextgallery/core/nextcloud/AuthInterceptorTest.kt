@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
+import java.net.UnknownServiceException
 import net.drehtuer.nextgallery.core.model.NextcloudAccount
 import okhttp3.Request
 import okhttp3.mockwebserver.MockResponse
@@ -9,7 +10,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Test
-import java.net.UnknownServiceException
 
 class AuthInterceptorTest {
     private val server = MockWebServer()

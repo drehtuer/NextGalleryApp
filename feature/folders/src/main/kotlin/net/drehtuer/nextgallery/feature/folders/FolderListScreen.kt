@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import net.drehtuer.nextgallery.core.model.MediaItem
+import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 import net.drehtuer.nextgallery.core.ui.component.EmptyState
 import net.drehtuer.nextgallery.core.ui.component.ScreenBanner
 import net.drehtuer.nextgallery.core.ui.component.SettingsAction
@@ -36,7 +37,6 @@ import net.drehtuer.nextgallery.core.ui.theme.tabularFigures
 import net.drehtuer.nextgallery.core.ui.thumbnail.LARGE_THUMBNAIL_PX
 import net.drehtuer.nextgallery.core.ui.thumbnail.ThumbnailCell
 import net.drehtuer.nextgallery.core.ui.thumbnail.toThumbnail
-import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 
 internal const val FOLDER_LIST_PLACEHOLDER_TAG = "folder-list-placeholder"
 private const val PLACEHOLDER_FOLDERS = 8

@@ -1,10 +1,10 @@
 package net.drehtuer.nextgallery.core.data.edit
 
+import kotlin.math.max
+import kotlin.math.roundToInt
 import net.drehtuer.nextgallery.core.model.edit.ImageSize
 import net.drehtuer.nextgallery.core.model.edit.Matrix3
 import net.drehtuer.nextgallery.core.model.edit.PlanePoint
-import kotlin.math.max
-import kotlin.math.roundToInt
 
 /** A pen stroke on the output image, in pixels. */
 data class RenderStroke(val points: List<PlanePoint>, val colorArgb: Int, val widthPixels: Double)

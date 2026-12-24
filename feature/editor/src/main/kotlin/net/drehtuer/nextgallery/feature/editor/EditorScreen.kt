@@ -37,12 +37,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.core.view.WindowCompat
 import net.drehtuer.nextgallery.core.data.edit.SaveMode
+import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 import net.drehtuer.nextgallery.core.ui.component.EmptyState
 import net.drehtuer.nextgallery.core.ui.component.LoadingIndicator
 import net.drehtuer.nextgallery.core.ui.component.PreviewImageView
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryViewerTheme
-import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 
 /** The editor is always black, like the viewer, so that the colours of the image can be judged (DESIGN.adoc). */
 @Composable

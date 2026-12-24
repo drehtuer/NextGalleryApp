@@ -1,8 +1,8 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
-import net.drehtuer.nextgallery.core.common.AppError
 import java.io.IOException
 import java.net.HttpURLConnection
+import net.drehtuer.nextgallery.core.common.AppError
 
 object NextcloudErrorMapper {
     private const val PRECONDITION_FAILED = 412

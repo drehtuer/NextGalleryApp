@@ -3,6 +3,7 @@ package net.drehtuer.nextgallery.feature.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -18,7 +19,6 @@ import net.drehtuer.nextgallery.core.model.AddedFolder
 import net.drehtuer.nextgallery.core.model.Folder
 import net.drehtuer.nextgallery.core.model.VirtualFolder
 import net.drehtuer.nextgallery.core.model.VirtualFolderSummary
-import javax.inject.Inject
 
 /**
  * A virtual folder being created ([id] is null) or edited. [bucketIds] keeps members that are not indexed right now,

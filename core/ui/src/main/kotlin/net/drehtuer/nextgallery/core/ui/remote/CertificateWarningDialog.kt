@@ -13,13 +13,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import net.drehtuer.nextgallery.core.model.CertificateInfo
-import net.drehtuer.nextgallery.core.ui.R
-import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import net.drehtuer.nextgallery.core.model.CertificateInfo
+import net.drehtuer.nextgallery.core.ui.R
+import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
 
 /**
  * The server's certificate needs a decision (D32). Accepting is deliberately the less prominent button, in the error

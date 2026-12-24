@@ -2,6 +2,8 @@ package net.drehtuer.nextgallery.core.data.fakes
 
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,8 +32,6 @@ import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
 import net.drehtuer.nextgallery.core.model.RawExif
 import net.drehtuer.nextgallery.core.model.ScannedImage
-import java.time.LocalDate
-import java.time.ZoneId
 
 class FakeMediaScanSource(
     var images: List<ScannedImage> = emptyList(),

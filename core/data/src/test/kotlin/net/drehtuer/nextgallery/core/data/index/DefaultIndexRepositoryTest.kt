@@ -3,6 +3,7 @@ package net.drehtuer.nextgallery.core.data.index
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
+import java.io.IOException
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
@@ -11,7 +12,6 @@ import net.drehtuer.nextgallery.core.common.AppResult
 import net.drehtuer.nextgallery.core.data.fakes.TestDispatcherProvider
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import java.io.IOException
 
 class DefaultIndexRepositoryTest {
     private val indexer = mockk<MediaIndexer>()

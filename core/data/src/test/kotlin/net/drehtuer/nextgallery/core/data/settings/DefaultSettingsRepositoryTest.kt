@@ -3,6 +3,7 @@ package net.drehtuer.nextgallery.core.data.settings
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
+import java.io.IOException
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.runTest
 import net.drehtuer.nextgallery.core.common.AppResult
@@ -12,7 +13,6 @@ import net.drehtuer.nextgallery.core.model.UserSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.IOException
 
 class DefaultSettingsRepositoryTest {
     private var stored = UserSettings()

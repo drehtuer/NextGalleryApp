@@ -1,13 +1,13 @@
 package net.drehtuer.nextgallery.core.data.timeline
 
+import java.time.LocalDate
+import java.time.YearMonth
 import net.drehtuer.nextgallery.core.model.DayCount
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.LocalDate
-import java.time.YearMonth
 
 /**
  * The rows of [index]:

@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.data.media
 
+import javax.inject.Inject
 import net.drehtuer.nextgallery.core.common.AppError
 import net.drehtuer.nextgallery.core.common.AppResult
 import net.drehtuer.nextgallery.core.common.runCatchingCancellable
@@ -8,7 +9,6 @@ import net.drehtuer.nextgallery.core.data.selection.SelectionRepository
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.PlatformConfirmation
 import net.drehtuer.nextgallery.core.model.ShareSpec
-import javax.inject.Inject
 
 sealed interface DeleteOutcome {
     data class NeedsUserConfirmation(val confirmation: PlatformConfirmation, val contentUris: List<String>) :

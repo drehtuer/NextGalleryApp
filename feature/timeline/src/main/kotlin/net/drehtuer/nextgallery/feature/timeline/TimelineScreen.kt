@@ -34,9 +34,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemKey
+import java.time.LocalDate
+import java.time.YearMonth
 import net.drehtuer.nextgallery.core.data.timeline.TimelineIndex
 import net.drehtuer.nextgallery.core.data.timeline.TimelineRow
 import net.drehtuer.nextgallery.core.model.MediaItem
+import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 import net.drehtuer.nextgallery.core.ui.component.DeleteAction
 import net.drehtuer.nextgallery.core.ui.component.EmptyState
 import net.drehtuer.nextgallery.core.ui.component.ErrorState
@@ -54,9 +57,6 @@ import net.drehtuer.nextgallery.core.ui.thumbnail.UploadBadge
 import net.drehtuer.nextgallery.core.ui.thumbnail.thumbnailDescription
 import net.drehtuer.nextgallery.core.ui.thumbnail.thumbnailSizePx
 import net.drehtuer.nextgallery.core.ui.thumbnail.toThumbnail
-import java.time.LocalDate
-import java.time.YearMonth
-import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 
 internal const val TIMELINE_GRID_TAG = "timeline-grid"
 internal const val STICKY_MONTH_TAG = "timeline-sticky-month"

@@ -1,12 +1,12 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
 import io.mockk.mockk
+import java.security.GeneralSecurityException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import net.drehtuer.nextgallery.core.model.NextcloudAccount
-import java.security.GeneralSecurityException
 
 /** Reverses the bytes, so that stored data differs from the plain text. */
 internal class FakeCipher(var failDecrypt: Boolean = false) : SecretCipher {

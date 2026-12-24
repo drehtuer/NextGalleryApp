@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
+import java.io.IOException
+import java.net.HttpURLConnection
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -12,8 +14,6 @@ import okhttp3.FormBody
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-import java.io.IOException
-import java.net.HttpURLConnection
 
 /** A running login flow. The poll token is as good as the password for a while, so it never appears in [toString]. */
 data class LoginFlowSession(val loginUrl: String, val pollEndpoint: String, val token: String) {

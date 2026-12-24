@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -11,7 +12,6 @@ import net.drehtuer.nextgallery.core.common.AppResult
 import net.drehtuer.nextgallery.core.model.RemoteItem
 import net.drehtuer.nextgallery.core.model.ShareSpec
 import net.drehtuer.nextgallery.core.nextcloud.WebDavClient
-import javax.inject.Inject
 
 sealed interface RemoteShareProgress {
     /** Image [current] of [total] is being downloaded. */

@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.data.upload
 
+import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -21,7 +22,6 @@ import net.drehtuer.nextgallery.core.model.NextcloudAccount
 import net.drehtuer.nextgallery.core.model.UploadState
 import net.drehtuer.nextgallery.core.nextcloud.RemoteFolder
 import net.drehtuer.nextgallery.core.nextcloud.WebDavClient
-import javax.inject.Inject
 
 interface UploadStateRepository {
     /**

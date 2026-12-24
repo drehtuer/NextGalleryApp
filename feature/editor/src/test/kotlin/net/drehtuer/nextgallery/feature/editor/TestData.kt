@@ -1,9 +1,9 @@
 package net.drehtuer.nextgallery.feature.editor
 
+import java.time.LocalDate
 import net.drehtuer.nextgallery.core.model.DateSource
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
-import java.time.LocalDate
 
 fun mediaItem(id: Long) = MediaItem(
     id = MediaId(id),

@@ -1,13 +1,13 @@
 package net.drehtuer.nextgallery.core.platform
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import java.io.IOException
 import net.drehtuer.nextgallery.core.nextcloud.MultistatusParser
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.IOException
 
 /** The unit tests run on kxml2; a device has Android's own XmlPullParser, whose handling of a DOCTYPE matters here. */
 @RunWith(AndroidJUnit4::class)

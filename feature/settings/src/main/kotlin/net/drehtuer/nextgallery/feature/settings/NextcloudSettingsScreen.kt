@@ -26,12 +26,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import net.drehtuer.nextgallery.core.model.RemotePaths
+import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 import net.drehtuer.nextgallery.core.ui.remote.Breadcrumbs
 import net.drehtuer.nextgallery.core.ui.remote.CertificateWarningDialog
 import net.drehtuer.nextgallery.core.ui.remote.RemoteFolderRow
 import net.drehtuer.nextgallery.core.ui.remote.remoteMessage
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
-import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 
 /** The account: signing in through the browser (the app never sees the password), or the account and logging out. */
 @Composable

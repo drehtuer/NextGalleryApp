@@ -1,13 +1,13 @@
 package net.drehtuer.nextgallery.core.data.settings
 
+import java.util.UUID
+import javax.inject.Inject
 import net.drehtuer.nextgallery.core.common.AppResult
 import net.drehtuer.nextgallery.core.common.RelativePaths
 import net.drehtuer.nextgallery.core.common.runCatchingCancellable
 import net.drehtuer.nextgallery.core.model.AddedFolder
 import net.drehtuer.nextgallery.core.model.UserSettings
 import net.drehtuer.nextgallery.core.model.VirtualFolder
-import java.util.UUID
-import javax.inject.Inject
 
 /** Changes the folders in [UserSettings] (D55). They are read through [SettingsRepository.observeSettings]. */
 interface FolderSettingsRepository {

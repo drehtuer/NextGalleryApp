@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
+import java.io.File
+import java.security.ProviderException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -8,8 +10,6 @@ import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import java.io.File
-import java.security.ProviderException
 
 class DefaultAccountStoreTest {
     @get:Rule

@@ -1,5 +1,8 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
+import java.io.IOException
+import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.FlowCollector
@@ -22,9 +25,6 @@ import net.drehtuer.nextgallery.core.nextcloud.ServerMismatchException
 import net.drehtuer.nextgallery.core.nextcloud.ServerUrlNormalizer
 import net.drehtuer.nextgallery.core.nextcloud.isSameOrigin
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import java.io.IOException
-import javax.inject.Inject
-import kotlin.coroutines.cancellation.CancellationException
 
 /** A login waiting for the user in the browser. Holds the poll token, so [toString] hides it. */
 data class PendingLogin(

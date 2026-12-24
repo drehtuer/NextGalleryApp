@@ -11,9 +11,9 @@ import androidx.compose.ui.platform.LocalResources
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 import net.drehtuer.nextgallery.core.model.RemotePaths
+import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 import net.drehtuer.nextgallery.core.ui.platform.rememberShareHandler
 import net.drehtuer.nextgallery.core.ui.remote.remoteMessage
-import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 
 /** The screen with its effects: messages (some with Undo), the share sheet and opening the viewer. */
 @Composable

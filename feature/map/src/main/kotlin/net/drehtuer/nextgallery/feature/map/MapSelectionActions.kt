@@ -1,12 +1,12 @@
 package net.drehtuer.nextgallery.feature.map
 
+import javax.inject.Inject
 import kotlinx.coroutines.flow.StateFlow
 import net.drehtuer.nextgallery.core.data.media.MediaActionsRepository
 import net.drehtuer.nextgallery.core.data.media.TrashFlow
 import net.drehtuer.nextgallery.core.data.selection.SelectionRepository
 import net.drehtuer.nextgallery.core.model.GeoBounds
 import net.drehtuer.nextgallery.core.model.MediaId
-import javax.inject.Inject
 
 /** The map's part of the app-wide selection (D33). */
 class MapSelectionActions @Inject constructor(

@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.data.index
 
+import javax.inject.Inject
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
@@ -11,7 +12,6 @@ import net.drehtuer.nextgallery.core.data.map.MapPermissions
 import net.drehtuer.nextgallery.core.model.GeoPoint
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
-import javax.inject.Inject
 
 /**
  * The second indexing pass (ARCHITECTURE.adoc §5.1): reads the GPS tags of images it has not looked at yet, in batches,

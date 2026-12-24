@@ -1,11 +1,11 @@
 package net.drehtuer.nextgallery.feature.map
 
+import java.io.File
 import org.osmdroid.config.IConfigurationProvider
 import org.osmdroid.tileprovider.tilesource.OnlineTileSourceBase
 import org.osmdroid.util.MapTileIndex
 import org.osmdroid.views.CustomZoomButtonsController
 import org.osmdroid.views.MapView
-import java.io.File
 
 /** How the app uses osmdroid. Kept apart from the renderer, so it can be checked without drawing a map. */
 internal object OsmdroidSetup {

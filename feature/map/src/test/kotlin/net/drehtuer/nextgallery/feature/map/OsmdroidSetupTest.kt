@@ -3,6 +3,7 @@ package net.drehtuer.nextgallery.feature.map
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -12,7 +13,6 @@ import org.junit.runner.RunWith
 import org.osmdroid.config.Configuration
 import org.osmdroid.util.MapTileIndex
 import org.osmdroid.views.MapView
-import java.io.File
 
 @RunWith(AndroidJUnit4::class)
 class OsmdroidSetupTest {

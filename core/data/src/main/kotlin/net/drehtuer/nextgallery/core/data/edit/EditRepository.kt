@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.data.edit
 
+import java.io.IOException
+import javax.inject.Inject
 import kotlinx.coroutines.withContext
 import net.drehtuer.nextgallery.core.common.AppError
 import net.drehtuer.nextgallery.core.common.AppResult
@@ -16,8 +18,6 @@ import net.drehtuer.nextgallery.core.model.PlatformConfirmation
 import net.drehtuer.nextgallery.core.model.edit.EditOperation
 import net.drehtuer.nextgallery.core.model.edit.ImageSize
 import net.drehtuer.nextgallery.core.model.edit.PreviewImage
-import java.io.IOException
-import javax.inject.Inject
 
 enum class SaveMode { NEW_COPY, OVERWRITE }
 

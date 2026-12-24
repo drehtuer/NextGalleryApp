@@ -1,8 +1,8 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
-import net.drehtuer.nextgallery.core.model.CertificateInfo
 import java.security.MessageDigest
 import java.security.cert.X509Certificate
+import net.drehtuer.nextgallery.core.model.CertificateInfo
 
 object CertificateInfoMapper {
     private const val BYTE_MASK = 0xFF

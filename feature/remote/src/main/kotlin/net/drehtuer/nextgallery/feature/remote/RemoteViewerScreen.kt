@@ -46,6 +46,7 @@ import me.saket.telephoto.zoomable.coil3.ZoomableAsyncImage
 import net.drehtuer.nextgallery.core.data.nextcloud.RemoteDownloadProgress
 import net.drehtuer.nextgallery.core.model.RemoteImageUrls
 import net.drehtuer.nextgallery.core.model.RemoteItem
+import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 import net.drehtuer.nextgallery.core.ui.component.BackButton
 import net.drehtuer.nextgallery.core.ui.component.EmptyState
 import net.drehtuer.nextgallery.core.ui.component.LoadingIndicator
@@ -54,7 +55,6 @@ import net.drehtuer.nextgallery.core.ui.remote.remoteImageLoader
 import net.drehtuer.nextgallery.core.ui.remote.remoteMessage
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryViewerTheme
-import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 
 private const val CHROME_ALPHA = 0.6f
 private const val BYTES_PER_MB = 1024f * 1024f

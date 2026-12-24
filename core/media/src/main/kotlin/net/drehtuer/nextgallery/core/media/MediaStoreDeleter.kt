@@ -4,11 +4,11 @@ import android.content.Context
 import android.provider.MediaStore
 import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 import kotlinx.coroutines.withContext
 import net.drehtuer.nextgallery.core.common.DispatcherProvider
 import net.drehtuer.nextgallery.core.data.media.MediaDeleteSource
 import net.drehtuer.nextgallery.core.model.PlatformConfirmation
-import javax.inject.Inject
 
 class MediaStoreDeleter @Inject constructor(
     @param:ApplicationContext private val context: Context,

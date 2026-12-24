@@ -1,9 +1,9 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
+import java.util.concurrent.TimeUnit
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.tls.HandshakeCertificates
 import okhttp3.tls.HeldCertificate
-import java.util.concurrent.TimeUnit
 
 /** A CA the test's "platform" trusts, and certificates for test servers. */
 internal object TestTls {

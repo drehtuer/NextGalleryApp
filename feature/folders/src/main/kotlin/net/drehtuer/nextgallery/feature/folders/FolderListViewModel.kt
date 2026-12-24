@@ -3,6 +3,7 @@ package net.drehtuer.nextgallery.feature.folders
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -13,7 +14,6 @@ import net.drehtuer.nextgallery.core.data.media.FolderRepository
 import net.drehtuer.nextgallery.core.data.settings.SettingsRepository
 import net.drehtuer.nextgallery.core.model.Folder
 import net.drehtuer.nextgallery.core.model.VirtualFolderSummary
-import javax.inject.Inject
 
 sealed interface FolderListUiState {
     data object Loading : FolderListUiState

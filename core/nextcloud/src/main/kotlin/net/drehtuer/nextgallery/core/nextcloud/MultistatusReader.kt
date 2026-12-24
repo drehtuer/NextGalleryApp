@@ -1,11 +1,11 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
-import org.xmlpull.v1.XmlPullParser
-import org.xmlpull.v1.XmlPullParserException
-import org.xmlpull.v1.XmlPullParserFactory
 import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
+import org.xmlpull.v1.XmlPullParser
+import org.xmlpull.v1.XmlPullParserException
+import org.xmlpull.v1.XmlPullParserFactory
 
 /** One `d:response`: its href and the values of the propstats with status 200. */
 internal data class RawResponse(val href: String, val properties: Map<String, String>, val isCollection: Boolean)

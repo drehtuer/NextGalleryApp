@@ -5,6 +5,8 @@ import androidx.datastore.preferences.core.Preferences
 import app.cash.turbine.test
 import io.mockk.every
 import io.mockk.mockk
+import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.runTest
@@ -17,8 +19,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import java.io.File
-import java.io.IOException
 
 class SettingsDataSourceTest {
     @get:Rule

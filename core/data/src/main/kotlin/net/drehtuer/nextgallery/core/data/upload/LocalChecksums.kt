@@ -1,10 +1,10 @@
 package net.drehtuer.nextgallery.core.data.upload
 
+import javax.inject.Inject
 import kotlinx.coroutines.withContext
 import net.drehtuer.nextgallery.core.common.AppResult
 import net.drehtuer.nextgallery.core.common.DispatcherProvider
 import net.drehtuer.nextgallery.core.common.runCatchingCancellable
-import javax.inject.Inject
 
 class LocalChecksums @Inject constructor(
     private val content: MediaContentSource,

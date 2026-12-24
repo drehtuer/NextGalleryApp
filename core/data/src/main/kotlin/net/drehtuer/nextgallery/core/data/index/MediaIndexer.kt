@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.data.index
 
+import javax.inject.Inject
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.first
@@ -8,7 +9,6 @@ import net.drehtuer.nextgallery.core.data.folders.AddedFolderMatcher
 import net.drehtuer.nextgallery.core.data.settings.SettingsRepository
 import net.drehtuer.nextgallery.core.model.MediaItem
 import net.drehtuer.nextgallery.core.model.ScannedImage
-import javax.inject.Inject
 
 /**
  * Keeps the local index in sync with MediaStore (ARCHITECTURE.adoc §5.1): a full scan on first run or when the

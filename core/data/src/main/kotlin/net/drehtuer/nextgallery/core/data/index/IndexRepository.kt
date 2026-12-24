@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.data.index
 
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -7,8 +9,6 @@ import kotlinx.coroutines.withContext
 import net.drehtuer.nextgallery.core.common.AppResult
 import net.drehtuer.nextgallery.core.common.DispatcherProvider
 import net.drehtuer.nextgallery.core.common.runCatchingCancellable
-import javax.inject.Inject
-import javax.inject.Singleton
 
 interface IndexRepository {
     val status: StateFlow<IndexStatus>

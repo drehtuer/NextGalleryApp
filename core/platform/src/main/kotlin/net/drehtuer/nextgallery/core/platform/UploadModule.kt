@@ -4,6 +4,7 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
 import net.drehtuer.nextgallery.core.data.upload.DefaultUploadHandoffRepository
 import net.drehtuer.nextgallery.core.data.upload.DefaultUploadStateRepository
 import net.drehtuer.nextgallery.core.data.upload.MediaContentSource
@@ -12,7 +13,6 @@ import net.drehtuer.nextgallery.core.data.upload.UploadHandoffRepository
 import net.drehtuer.nextgallery.core.data.upload.UploadStateRepository
 import net.drehtuer.nextgallery.core.data.upload.UploadStateStore
 import net.drehtuer.nextgallery.core.database.RoomUploadStateStore
-import javax.inject.Singleton
 
 /** The upload status and the hand-off to the Nextcloud app (D31). */
 @Module

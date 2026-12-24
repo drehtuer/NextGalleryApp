@@ -1,10 +1,10 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import net.drehtuer.nextgallery.core.nextcloud.DownloadProgressTracker
-import javax.inject.Inject
 
 /** How far an original image is, for "Loading full image · 2.4 of 6.1 MB". */
 data class RemoteDownloadProgress(val bytesRead: Long, val totalBytes: Long)

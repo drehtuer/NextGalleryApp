@@ -1,9 +1,9 @@
 package net.drehtuer.nextgallery.core.data.index
 
+import javax.inject.Inject
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
 import net.drehtuer.nextgallery.core.model.MediaAccess
-import javax.inject.Inject
 
 /** Decides when and how the index is synced; the work itself runs in a background worker. */
 class IndexScheduler @Inject constructor(

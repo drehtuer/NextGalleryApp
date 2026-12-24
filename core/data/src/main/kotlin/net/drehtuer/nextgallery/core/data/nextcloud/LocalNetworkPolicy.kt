@@ -1,9 +1,9 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
-import net.drehtuer.nextgallery.core.common.AppError
 import java.net.InetAddress
 import java.net.UnknownHostException
 import javax.inject.Inject
+import net.drehtuer.nextgallery.core.common.AppError
 
 /**
  * On Android 17, connections to local addresses without `ACCESS_LOCAL_NETWORK` fail or time out (D39). This turns such

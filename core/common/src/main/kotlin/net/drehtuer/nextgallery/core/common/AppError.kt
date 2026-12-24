@@ -1,7 +1,7 @@
 package net.drehtuer.nextgallery.core.common
 
-import net.drehtuer.nextgallery.core.model.CertificateInfo
 import java.io.IOException
+import net.drehtuer.nextgallery.core.model.CertificateInfo
 
 /** Errors the UI can react to. New cases are added when a feature needs them. */
 sealed interface AppError {

@@ -11,6 +11,8 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -19,8 +21,6 @@ import net.drehtuer.nextgallery.core.model.AccentColor
 import net.drehtuer.nextgallery.core.model.RemotePaths
 import net.drehtuer.nextgallery.core.model.ThemeMode
 import net.drehtuer.nextgallery.core.model.UserSettings
-import java.io.File
-import java.io.IOException
 
 /** Maps [UserSettings] to Preferences DataStore. A missing or unknown value reads as its default. */
 class SettingsDataSource(private val dataStore: DataStore<Preferences>) {

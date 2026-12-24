@@ -1,8 +1,8 @@
 package net.drehtuer.nextgallery.core.data.upload
 
+import java.security.MessageDigest
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import java.security.MessageDigest
 
 class ChecksumCalculatorTest {
     private fun stream(text: String) = text.byteInputStream()

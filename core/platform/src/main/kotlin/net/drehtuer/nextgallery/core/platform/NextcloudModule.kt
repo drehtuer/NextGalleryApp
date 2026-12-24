@@ -8,6 +8,8 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import java.io.File
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -46,8 +48,6 @@ import net.drehtuer.nextgallery.core.nextcloud.NextcloudHttpModule
 import net.drehtuer.nextgallery.core.nextcloud.OcsClient
 import net.drehtuer.nextgallery.core.nextcloud.ServerUrlNormalizer
 import net.drehtuer.nextgallery.core.nextcloud.WebDavClient
-import java.io.File
-import javax.inject.Singleton
 
 /** The Nextcloud client and repositories. `:app` provides [NextcloudHttpConfig], because it knows the build type. */
 @Module

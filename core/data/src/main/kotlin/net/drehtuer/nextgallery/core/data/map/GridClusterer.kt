@@ -1,9 +1,5 @@
 package net.drehtuer.nextgallery.core.data.map
 
-import net.drehtuer.nextgallery.core.model.Cluster
-import net.drehtuer.nextgallery.core.model.GeoBounds
-import net.drehtuer.nextgallery.core.model.GeoPoint
-import net.drehtuer.nextgallery.core.model.GeotaggedImage
 import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -14,6 +10,10 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToLong
 import kotlin.math.sin
+import net.drehtuer.nextgallery.core.model.Cluster
+import net.drehtuer.nextgallery.core.model.GeoBounds
+import net.drehtuer.nextgallery.core.model.GeoPoint
+import net.drehtuer.nextgallery.core.model.GeotaggedImage
 
 /**
  * Groups images into square cells of about `cellPx` map pixels. The grid is fixed to the world, so a

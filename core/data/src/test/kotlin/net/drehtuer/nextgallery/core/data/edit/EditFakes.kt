@@ -1,12 +1,12 @@
 package net.drehtuer.nextgallery.core.data.edit
 
+import java.io.File
+import kotlin.coroutines.ContinuationInterceptor
+import kotlin.coroutines.coroutineContext
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.PlatformConfirmation
 import net.drehtuer.nextgallery.core.model.edit.ImageSize
 import net.drehtuer.nextgallery.core.model.edit.PreviewImage
-import java.io.File
-import kotlin.coroutines.ContinuationInterceptor
-import kotlin.coroutines.coroutineContext
 
 /** Records what it was asked to do. Images are plain objects; encoded images are real temporary files. */
 class FakeImageRenderer(private val directory: File, var size: ImageSize = ImageSize(4000, 3000)) : ImageRenderer {

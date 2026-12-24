@@ -1,5 +1,9 @@
 package net.drehtuer.nextgallery.core.data.map
 
+import java.util.Optional
+import java.util.concurrent.ConcurrentHashMap
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -8,10 +12,6 @@ import net.drehtuer.nextgallery.core.model.Cluster
 import net.drehtuer.nextgallery.core.model.ClusterTitle
 import net.drehtuer.nextgallery.core.model.GeoPoint
 import net.drehtuer.nextgallery.core.model.Place
-import java.util.Optional
-import java.util.concurrent.ConcurrentHashMap
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** Port: the bundled place list. Empty if the app ships without it; everything then shows coordinates only. */
 fun interface PlaceSource {

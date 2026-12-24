@@ -3,12 +3,12 @@ package net.drehtuer.nextgallery.feature.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import net.drehtuer.nextgallery.core.data.nextcloud.NextcloudAccountRepository
-import javax.inject.Inject
 
 /** The secondary line of the Nextcloud row: the account, or null if there is none. */
 @HiltViewModel

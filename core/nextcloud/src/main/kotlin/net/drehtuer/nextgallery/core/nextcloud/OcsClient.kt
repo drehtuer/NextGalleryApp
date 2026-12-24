@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
+import java.io.IOException
+import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -12,8 +14,6 @@ import okhttp3.Call
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
-import java.io.IOException
-import java.util.concurrent.TimeUnit
 
 /**
  * The OCS calls around the login, and the capabilities. The credentials go on the request here, because for the login

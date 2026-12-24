@@ -3,6 +3,7 @@ package net.drehtuer.nextgallery.core.data.nextcloud
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
+import java.io.IOException
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import net.drehtuer.nextgallery.core.common.AppError
@@ -12,7 +13,6 @@ import net.drehtuer.nextgallery.core.nextcloud.WebDavClient
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.IOException
 
 class DefaultRemoteBrowseRepositoryTest {
     private val webDav = mockk<WebDavClient>()

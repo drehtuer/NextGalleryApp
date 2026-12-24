@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
@@ -11,8 +13,6 @@ import net.drehtuer.nextgallery.core.data.upload.UploadStateStore
 import net.drehtuer.nextgallery.core.model.NextcloudAccount
 import net.drehtuer.nextgallery.core.nextcloud.ConnectionEvictor
 import net.drehtuer.nextgallery.core.nextcloud.OcsClient
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** A new app password of the same user is still the same account: the local data stays valid. */
 internal fun NextcloudAccount.isSameUserAs(other: NextcloudAccount): Boolean =

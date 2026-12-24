@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.database
 
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
@@ -9,7 +10,6 @@ import net.drehtuer.nextgallery.core.database.RoomMediaIndexStore.Companion.SQLI
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
 import net.drehtuer.nextgallery.core.model.UploadState
-import javax.inject.Inject
 
 class RoomUploadStateStore @Inject constructor(private val dao: UploadStateDao) : UploadStateStore {
     override fun observeStates(ids: Collection<MediaId>): Flow<Map<MediaId, UploadState>> {

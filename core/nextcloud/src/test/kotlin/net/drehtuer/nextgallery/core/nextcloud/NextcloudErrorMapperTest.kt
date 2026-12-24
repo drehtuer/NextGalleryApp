@@ -1,11 +1,11 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
+import java.io.IOException
+import javax.net.ssl.SSLHandshakeException
 import net.drehtuer.nextgallery.core.common.AppError
 import net.drehtuer.nextgallery.core.model.CertificateInfo
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import java.io.IOException
-import javax.net.ssl.SSLHandshakeException
 
 class NextcloudErrorMapperTest {
     @Test

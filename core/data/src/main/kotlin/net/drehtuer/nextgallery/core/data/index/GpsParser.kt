@@ -1,8 +1,8 @@
 package net.drehtuer.nextgallery.core.data.index
 
+import kotlin.math.abs
 import net.drehtuer.nextgallery.core.model.GeoPoint
 import net.drehtuer.nextgallery.core.model.RawExif
-import kotlin.math.abs
 
 /** Turns the raw EXIF GPS tags into a position. */
 object GpsParser {

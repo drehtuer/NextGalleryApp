@@ -1,12 +1,12 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
-import net.drehtuer.nextgallery.core.model.RemoteItem
-import net.drehtuer.nextgallery.core.model.RemotePaths
-import okhttp3.HttpUrl
 import java.io.InputStream
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
+import net.drehtuer.nextgallery.core.model.RemoteItem
+import net.drehtuer.nextgallery.core.model.RemotePaths
+import okhttp3.HttpUrl
 
 /** An entry of the Nextcloud trash bin. [trashName] is its name in the trash, e.g. "IMG_1.jpg.d1700000000". */
 data class TrashItem(

@@ -1,6 +1,11 @@
 package net.drehtuer.nextgallery.core.platform
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import java.io.IOException
+import java.net.InetAddress
+import java.net.Socket
+import javax.net.ssl.SSLSocket
+import javax.net.ssl.SSLSocketFactory
 import net.drehtuer.nextgallery.core.common.AppError
 import net.drehtuer.nextgallery.core.nextcloud.CertificateInfoMapper
 import net.drehtuer.nextgallery.core.nextcloud.CertificatePinSource
@@ -19,11 +24,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.IOException
-import java.net.InetAddress
-import java.net.Socket
-import javax.net.ssl.SSLSocket
-import javax.net.ssl.SSLSocketFactory
 
 /**
  * Real handshakes on Android's own TLS stack and system trust store, which the JVM tests cannot reach: an unknown

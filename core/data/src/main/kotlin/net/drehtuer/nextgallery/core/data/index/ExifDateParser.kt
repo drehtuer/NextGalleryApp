@@ -1,11 +1,11 @@
 package net.drehtuer.nextgallery.core.data.index
 
-import net.drehtuer.nextgallery.core.model.RawExif
 import java.time.LocalDateTime
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import javax.inject.Inject
+import net.drehtuer.nextgallery.core.model.RawExif
 
 /** Date and optional UTC offset from EXIF `DateTimeOriginal`, `OffsetTimeOriginal` and `SubSecTimeOriginal`. */
 data class ExifDateTime(val dateTime: LocalDateTime, val offset: ZoneOffset?)

@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
+import java.io.IOException
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
@@ -10,7 +11,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Test
-import java.io.IOException
 
 class LoginFlowV2ClientTest {
     private val server = MockWebServer()

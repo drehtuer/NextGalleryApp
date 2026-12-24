@@ -29,18 +29,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import net.drehtuer.nextgallery.core.data.nextcloud.ConflictPolicy
-import net.drehtuer.nextgallery.core.model.RemoteItem
-import net.drehtuer.nextgallery.core.model.RemotePaths
-import net.drehtuer.nextgallery.core.ui.remote.Breadcrumbs
-import net.drehtuer.nextgallery.core.ui.remote.RemoteFolderRow
-import net.drehtuer.nextgallery.core.ui.remote.remoteMessage
-import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import net.drehtuer.nextgallery.core.data.nextcloud.ConflictPolicy
+import net.drehtuer.nextgallery.core.model.RemoteItem
+import net.drehtuer.nextgallery.core.model.RemotePaths
 import net.drehtuer.nextgallery.core.ui.R as CoreUiR
+import net.drehtuer.nextgallery.core.ui.remote.Breadcrumbs
+import net.drehtuer.nextgallery.core.ui.remote.RemoteFolderRow
+import net.drehtuer.nextgallery.core.ui.remote.remoteMessage
+import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

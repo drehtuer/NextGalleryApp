@@ -3,12 +3,12 @@ package net.drehtuer.nextgallery.core.ui.thumbnail
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
-import net.drehtuer.nextgallery.core.model.MediaItem
-import net.drehtuer.nextgallery.core.ui.R
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import net.drehtuer.nextgallery.core.model.MediaItem
+import net.drehtuer.nextgallery.core.ui.R
 
 /** What a screen reader says for a thumbnail: the file name and the date, with English month names (D34). */
 @Composable

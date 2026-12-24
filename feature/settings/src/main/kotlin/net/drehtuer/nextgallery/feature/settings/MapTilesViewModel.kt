@@ -3,6 +3,7 @@ package net.drehtuer.nextgallery.feature.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -12,7 +13,6 @@ import kotlinx.coroutines.launch
 import net.drehtuer.nextgallery.core.data.settings.SettingsRepository
 import net.drehtuer.nextgallery.core.data.settings.TileUrls
 import net.drehtuer.nextgallery.core.model.UserSettings
-import javax.inject.Inject
 
 /** [url] is what the field shows: the user's edit, or else the stored address. */
 data class MapTilesUiState(val url: String = UserSettings.DEFAULT_TILE_URL, val edited: Boolean = false) {

@@ -14,10 +14,10 @@ import coil3.fetch.ImageFetchResult
 import coil3.key.Keyer
 import coil3.request.Options
 import coil3.size.pxOrElse
+import java.io.IOException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.job
 import net.drehtuer.nextgallery.core.model.MediaItem
-import java.io.IOException
 
 /** Coil model for a local grid thumbnail. */
 data class MediaThumbnail(val id: Long, val contentUri: String, val dateModifiedSeconds: Long)

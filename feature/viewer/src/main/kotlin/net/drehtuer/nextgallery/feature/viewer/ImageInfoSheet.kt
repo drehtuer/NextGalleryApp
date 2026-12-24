@@ -15,13 +15,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import net.drehtuer.nextgallery.core.data.map.label
-import net.drehtuer.nextgallery.core.model.ImageDetails
-import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import net.drehtuer.nextgallery.core.data.map.label
+import net.drehtuer.nextgallery.core.model.ImageDetails
+import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

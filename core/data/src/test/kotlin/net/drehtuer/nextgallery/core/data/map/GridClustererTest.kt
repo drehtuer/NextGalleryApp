@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.data.map
 
+import kotlin.math.abs
 import net.drehtuer.nextgallery.core.model.Cluster
 import net.drehtuer.nextgallery.core.model.GeoBounds
 import net.drehtuer.nextgallery.core.model.GeoPoint
@@ -8,7 +9,6 @@ import net.drehtuer.nextgallery.core.model.MediaId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.abs
 
 class GridClustererTest {
     private val world = GeoBounds(south = -90.0, west = -180.0, north = 90.0, east = 180.0)

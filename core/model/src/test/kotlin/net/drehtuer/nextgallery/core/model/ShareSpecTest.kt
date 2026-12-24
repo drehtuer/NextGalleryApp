@@ -1,9 +1,9 @@
 package net.drehtuer.nextgallery.core.model
 
+import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.LocalDate
 
 class ShareSpecTest {
     @Test

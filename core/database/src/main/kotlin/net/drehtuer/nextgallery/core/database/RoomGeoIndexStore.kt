@@ -4,6 +4,7 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import net.drehtuer.nextgallery.core.data.index.GeoIndexStore
@@ -12,7 +13,6 @@ import net.drehtuer.nextgallery.core.model.GeoPoint
 import net.drehtuer.nextgallery.core.model.GeotaggedImage
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
-import javax.inject.Inject
 
 class RoomGeoIndexStore @Inject constructor(private val geoDao: GeoDao) : GeoIndexStore {
     override fun observeGeotagged(): Flow<List<GeotaggedImage>> = geoDao.observeGeotagged().map { rows ->

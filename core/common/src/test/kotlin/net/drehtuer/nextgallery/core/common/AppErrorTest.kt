@@ -1,8 +1,8 @@
 package net.drehtuer.nextgallery.core.common
 
+import java.io.IOException
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import java.io.IOException
 
 class AppErrorTest {
     @Test

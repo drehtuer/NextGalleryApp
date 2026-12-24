@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.data.settings
 
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import net.drehtuer.nextgallery.core.common.AppResult
 import net.drehtuer.nextgallery.core.common.runCatchingCancellable
@@ -7,7 +8,6 @@ import net.drehtuer.nextgallery.core.model.AccentColor
 import net.drehtuer.nextgallery.core.model.RemotePaths
 import net.drehtuer.nextgallery.core.model.ThemeMode
 import net.drehtuer.nextgallery.core.model.UserSettings
-import javax.inject.Inject
 
 interface SettingsRepository {
     fun observeSettings(): Flow<UserSettings>

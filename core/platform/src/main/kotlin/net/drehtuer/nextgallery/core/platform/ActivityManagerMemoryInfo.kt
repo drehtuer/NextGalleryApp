@@ -3,8 +3,8 @@ package net.drehtuer.nextgallery.core.platform
 import android.app.ActivityManager
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
-import net.drehtuer.nextgallery.core.data.edit.MemoryInfoSource
 import javax.inject.Inject
+import net.drehtuer.nextgallery.core.data.edit.MemoryInfoSource
 
 /**
  * Memory an edit may use (D30). Bitmap pixels are native memory, so the Java heap limit does not count. Android 17

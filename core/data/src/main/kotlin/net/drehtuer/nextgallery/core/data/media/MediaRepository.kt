@@ -2,6 +2,7 @@ package net.drehtuer.nextgallery.core.data.media
 
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import net.drehtuer.nextgallery.core.data.index.ExifSource
 import net.drehtuer.nextgallery.core.data.index.GeoIndexStore
@@ -12,7 +13,6 @@ import net.drehtuer.nextgallery.core.model.ImageDetails
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
 import net.drehtuer.nextgallery.core.model.MediaSource
-import javax.inject.Inject
 
 interface MediaRepository {
     suspend fun getItem(id: MediaId): MediaItem?
