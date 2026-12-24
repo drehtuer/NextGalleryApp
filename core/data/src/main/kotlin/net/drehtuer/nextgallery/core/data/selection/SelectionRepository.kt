@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.data.selection
 
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -10,7 +11,6 @@ import net.drehtuer.nextgallery.core.data.index.MediaIndexStore
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
 import net.drehtuer.nextgallery.core.model.ViewContext
-import javax.inject.Inject
 
 /** An image in the selection overview. [greyedOut] means the view the overview was opened from cannot show it. */
 data class SelectionOverviewItem(val item: MediaItem, val greyedOut: Boolean)

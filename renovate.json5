@@ -6,11 +6,6 @@
   // pinGitHubActionDigests: actions are referenced by commit SHA with the release as a comment, which zizmor requires
   // (.pre-commit-config.yaml). Renovate pins any action added by tag and moves SHA and comment together.
   extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
-  // Off by default in Renovate. Updates the remote hooks in .pre-commit-config.yaml (actionlint, zizmor); the builtin
-  // ones need none.
-  'pre-commit': {
-    enabled: true,
-  },
   // Monday morning, in one window. The hosted app only runs every few hours, so the window is six hours wide.
   timezone: 'Europe/Berlin',
   schedule: ['* 0-5 * * 1'],

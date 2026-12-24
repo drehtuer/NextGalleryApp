@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
+import java.io.IOException
+import java.net.InetAddress
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import net.drehtuer.nextgallery.core.common.AppError
@@ -9,8 +11,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Test
-import java.io.IOException
-import java.net.InetAddress
 
 class RemoteCallRunnerTest {
     @Test

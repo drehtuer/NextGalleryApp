@@ -1,7 +1,7 @@
 package net.drehtuer.nextgallery.core.data.access
 
-import net.drehtuer.nextgallery.core.model.MediaAccess
 import javax.inject.Inject
+import net.drehtuer.nextgallery.core.model.MediaAccess
 
 interface MediaAccessRepository {
     /** Permissions to request together, so the system offers both "allow all" and "select photos". */

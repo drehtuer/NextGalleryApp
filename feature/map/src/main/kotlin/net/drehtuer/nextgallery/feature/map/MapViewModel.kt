@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -41,7 +42,6 @@ import net.drehtuer.nextgallery.core.model.ShareSpec
 import net.drehtuer.nextgallery.core.model.TrashEffect
 import net.drehtuer.nextgallery.core.model.UserSettings
 import net.drehtuer.nextgallery.core.model.Viewport
-import javax.inject.Inject
 
 /**
  * [camera] is where a new map view has to start, e.g. after coming back from another tab.

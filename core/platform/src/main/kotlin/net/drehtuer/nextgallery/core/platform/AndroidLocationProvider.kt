@@ -6,12 +6,12 @@ import android.location.Location
 import android.location.LocationManager
 import android.os.CancellationSignal
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 import net.drehtuer.nextgallery.core.data.map.LocationProvider
 import net.drehtuer.nextgallery.core.model.GeoPoint
-import javax.inject.Inject
-import kotlin.coroutines.resume
 
 /** The platform `LocationManager`, so no Play Services (D44): the last known position, or else one fresh fix. */
 class AndroidLocationProvider @Inject constructor(@param:ApplicationContext private val context: Context) :

@@ -3,6 +3,7 @@ package net.drehtuer.nextgallery.feature.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -12,7 +13,6 @@ import net.drehtuer.nextgallery.core.data.settings.SettingsRepository
 import net.drehtuer.nextgallery.core.model.AccentColor
 import net.drehtuer.nextgallery.core.model.ThemeMode
 import net.drehtuer.nextgallery.core.model.UserSettings
-import javax.inject.Inject
 
 data class AppearanceUiState(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,

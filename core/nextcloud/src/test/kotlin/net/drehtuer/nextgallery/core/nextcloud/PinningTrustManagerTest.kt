@@ -1,5 +1,9 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
+import java.io.IOException
+import java.security.cert.CertificateException
+import java.security.cert.X509Certificate
+import javax.net.ssl.X509TrustManager
 import net.drehtuer.nextgallery.core.common.AppError
 import net.drehtuer.nextgallery.core.nextcloud.TestTls.serve
 import okhttp3.Request
@@ -12,10 +16,6 @@ import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import java.io.IOException
-import java.security.cert.CertificateException
-import java.security.cert.X509Certificate
-import javax.net.ssl.X509TrustManager
 
 /** Real TLS handshakes against a local server. A failure must mean that no request reached the server. */
 class PinningTrustManagerTest {

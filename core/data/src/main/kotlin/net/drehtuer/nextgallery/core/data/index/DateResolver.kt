@@ -1,10 +1,10 @@
 package net.drehtuer.nextgallery.core.data.index
 
-import net.drehtuer.nextgallery.core.model.DateSource
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import javax.inject.Inject
+import net.drehtuer.nextgallery.core.model.DateSource
 
 data class ResolvedDate(val epochMillis: Long, val localDate: LocalDate, val source: DateSource)
 

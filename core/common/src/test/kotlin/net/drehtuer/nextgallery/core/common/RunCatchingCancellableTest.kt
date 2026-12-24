@@ -1,10 +1,10 @@
 package net.drehtuer.nextgallery.core.common
 
+import java.io.IOException
+import kotlin.coroutines.cancellation.CancellationException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.IOException
-import kotlin.coroutines.cancellation.CancellationException
 
 class RunCatchingCancellableTest {
     @Test

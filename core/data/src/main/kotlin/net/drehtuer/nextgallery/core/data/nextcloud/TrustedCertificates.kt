@@ -7,6 +7,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import java.io.File
+import java.io.IOException
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
@@ -24,9 +27,6 @@ import net.drehtuer.nextgallery.core.common.runCatchingCancellable
 import net.drehtuer.nextgallery.core.model.CertificateInfo
 import net.drehtuer.nextgallery.core.nextcloud.CertificatePinSource
 import net.drehtuer.nextgallery.core.nextcloud.ConnectionEvictor
-import java.io.File
-import java.io.IOException
-import javax.inject.Inject
 
 /** The certificates the user accepted, with one per host (D32). */
 interface TrustedCertificateStore {

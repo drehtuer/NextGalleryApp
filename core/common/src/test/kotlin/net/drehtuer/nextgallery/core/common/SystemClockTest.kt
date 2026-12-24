@@ -1,9 +1,9 @@
 package net.drehtuer.nextgallery.core.common
 
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.ZoneId
 
 class SystemClockTest {
     @Test

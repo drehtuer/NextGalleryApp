@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.data.edit
 
+import java.io.IOException
+import javax.inject.Inject
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -13,8 +15,6 @@ import net.drehtuer.nextgallery.core.common.runCatchingCancellable
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
 import net.drehtuer.nextgallery.core.model.edit.EditOperation
-import java.io.IOException
-import javax.inject.Inject
 
 /**
  * Renders an edit at full resolution and writes it to the gallery, without ever endangering an image: everything

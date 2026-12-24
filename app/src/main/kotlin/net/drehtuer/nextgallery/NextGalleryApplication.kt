@@ -8,6 +8,7 @@ import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import dagger.Lazy
 import dagger.hilt.android.HiltAndroidApp
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -15,7 +16,6 @@ import kotlinx.coroutines.launch
 import net.drehtuer.nextgallery.core.data.nextcloud.RemoteShareCache
 import net.drehtuer.nextgallery.core.data.settings.AddedFolderObserver
 import net.drehtuer.nextgallery.core.data.upload.UploadStateSyncObserver
-import javax.inject.Inject
 
 @HiltAndroidApp
 class NextGalleryApplication :

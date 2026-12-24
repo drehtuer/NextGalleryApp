@@ -1,10 +1,10 @@
 package net.drehtuer.nextgallery.core.database
 
+import java.time.LocalDate
 import net.drehtuer.nextgallery.core.data.index.SyncState
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.LocalDate
 
 class EntityMappersTest {
     @Test

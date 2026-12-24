@@ -3,9 +3,9 @@ package net.drehtuer.nextgallery.core.platform
 import android.content.Context
 import androidx.core.content.FileProvider
 import dagger.hilt.android.qualifiers.ApplicationContext
-import net.drehtuer.nextgallery.core.data.nextcloud.RemoteShareCache
 import java.io.File
 import javax.inject.Inject
+import net.drehtuer.nextgallery.core.data.nextcloud.RemoteShareCache
 
 /** The one folder the `FileProvider` of this module gives access to (D48). */
 class FileProviderShareCache @Inject constructor(@param:ApplicationContext private val context: Context) :

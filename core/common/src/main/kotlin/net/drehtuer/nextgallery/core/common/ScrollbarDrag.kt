@@ -1,9 +1,9 @@
 package net.drehtuer.nextgallery.core.common
 
+import kotlin.math.abs
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
-import kotlin.math.abs
 
 /**
  * Moves a grid behind a fast scrollbar's thumb (D63). A jump of more than a screen composes every cell anew, which

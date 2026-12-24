@@ -14,12 +14,12 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
+import javax.inject.Qualifier
+import javax.inject.Singleton
 import net.drehtuer.nextgallery.core.nextcloud.NextcloudHttpModule
 import net.drehtuer.nextgallery.core.ui.thumbnail.MediaThumbnailFetcher
 import net.drehtuer.nextgallery.core.ui.thumbnail.MediaThumbnailKeyer
 import okhttp3.Call
-import javax.inject.Qualifier
-import javax.inject.Singleton
 
 private const val MEMORY_CACHE_FRACTION = 0.2
 private const val DISK_CACHE_BYTES = 250L * 1024 * 1024

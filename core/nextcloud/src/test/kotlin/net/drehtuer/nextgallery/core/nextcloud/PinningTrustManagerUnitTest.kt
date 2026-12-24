@@ -2,17 +2,17 @@ package net.drehtuer.nextgallery.core.nextcloud
 
 import io.mockk.every
 import io.mockk.mockk
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertThrows
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import java.net.Socket
 import java.security.cert.CertificateException
 import javax.net.ssl.SSLEngine
 import javax.net.ssl.SSLSession
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.X509TrustManager
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Test
 
 /** The paths a handshake against the local test server doesn't reach. `PinningTrustManagerTest` has the real ones. */
 class PinningTrustManagerUnitTest {

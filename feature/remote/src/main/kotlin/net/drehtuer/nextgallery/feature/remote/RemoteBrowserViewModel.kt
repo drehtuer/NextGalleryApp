@@ -3,6 +3,7 @@ package net.drehtuer.nextgallery.feature.remote
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -26,7 +27,6 @@ import net.drehtuer.nextgallery.core.data.nextcloud.RemoteShareRepository
 import net.drehtuer.nextgallery.core.data.nextcloud.TrustedCertificateRepository
 import net.drehtuer.nextgallery.core.model.RemoteImageUrls
 import net.drehtuer.nextgallery.core.model.RemotePaths
-import javax.inject.Inject
 
 /** Everything the browser needs from the data layer. */
 class RemoteBrowserDependencies @Inject constructor(

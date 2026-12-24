@@ -1,8 +1,8 @@
 package net.drehtuer.nextgallery.core.data.edit
 
+import java.io.File
 import net.drehtuer.nextgallery.core.model.edit.ImageSize
 import net.drehtuer.nextgallery.core.model.edit.PreviewImage
-import java.io.File
 
 /** The formats the editor can write; an edit keeps the format of its source (D29). */
 enum class ImageFormat {

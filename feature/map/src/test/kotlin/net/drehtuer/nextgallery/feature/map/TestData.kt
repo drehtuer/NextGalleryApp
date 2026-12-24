@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.feature.map
 
+import java.time.LocalDate
 import net.drehtuer.nextgallery.core.model.Cluster
 import net.drehtuer.nextgallery.core.model.ClusterTitle
 import net.drehtuer.nextgallery.core.model.DateSource
@@ -12,7 +13,6 @@ import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
 import net.drehtuer.nextgallery.core.model.Place
 import net.drehtuer.nextgallery.core.model.Viewport
-import java.time.LocalDate
 
 val bolzano = Place("Bolzano", "IT", 46.49, 11.33, 107_436)
 

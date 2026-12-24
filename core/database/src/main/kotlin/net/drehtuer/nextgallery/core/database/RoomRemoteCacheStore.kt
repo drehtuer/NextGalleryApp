@@ -1,9 +1,9 @@
 package net.drehtuer.nextgallery.core.database
 
+import javax.inject.Inject
 import net.drehtuer.nextgallery.core.common.Clock
 import net.drehtuer.nextgallery.core.data.nextcloud.RemoteCacheStore
 import net.drehtuer.nextgallery.core.model.RemoteItem
-import javax.inject.Inject
 
 class RoomRemoteCacheStore @Inject constructor(private val dao: RemoteCacheDao, private val clock: Clock) :
     RemoteCacheStore {

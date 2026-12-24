@@ -3,6 +3,7 @@ package net.drehtuer.nextgallery.core.media
 import android.content.Context
 import android.provider.MediaStore
 import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
@@ -10,7 +11,6 @@ import kotlinx.coroutines.withContext
 import net.drehtuer.nextgallery.core.common.DispatcherProvider
 import net.drehtuer.nextgallery.core.data.index.MediaScanSource
 import net.drehtuer.nextgallery.core.model.ScannedImage
-import javax.inject.Inject
 
 class MediaStoreScanner @Inject constructor(
     @param:ApplicationContext private val context: Context,

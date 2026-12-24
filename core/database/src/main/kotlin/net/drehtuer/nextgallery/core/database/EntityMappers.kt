@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.database
 
+import java.time.LocalDate
 import net.drehtuer.nextgallery.core.data.index.SyncState
 import net.drehtuer.nextgallery.core.model.DayCount
 import net.drehtuer.nextgallery.core.model.Folder
@@ -7,7 +8,6 @@ import net.drehtuer.nextgallery.core.model.GeoPoint
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
 import net.drehtuer.nextgallery.core.model.RemoteItem
-import java.time.LocalDate
 
 internal fun MediaEntity.toModel() = MediaItem(
     id = MediaId(id),

@@ -4,11 +4,11 @@ import android.app.Application
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import java.security.GeneralSecurityException
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.security.GeneralSecurityException
 
 /**
  * Robolectric has no Android Keystore, which is the failure Tink falls back on a clear text keyset for. The working

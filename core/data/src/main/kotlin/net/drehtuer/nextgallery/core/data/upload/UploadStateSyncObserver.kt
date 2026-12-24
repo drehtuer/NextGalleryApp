@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.data.upload
 
+import javax.inject.Inject
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -8,7 +9,6 @@ import kotlinx.coroutines.flow.map
 import net.drehtuer.nextgallery.core.data.index.WorkScheduler
 import net.drehtuer.nextgallery.core.data.nextcloud.AccountStore
 import net.drehtuer.nextgallery.core.data.settings.SettingsRepository
-import javax.inject.Inject
 
 /**
  * Schedules the periodic check and asks for one right away after a login or a new remote root: otherwise the badges

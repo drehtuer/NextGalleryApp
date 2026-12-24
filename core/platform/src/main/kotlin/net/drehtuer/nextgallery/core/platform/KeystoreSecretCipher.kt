@@ -8,10 +8,10 @@ import com.google.crypto.tink.RegistryConfiguration
 import com.google.crypto.tink.aead.AeadConfig
 import com.google.crypto.tink.integration.android.AndroidKeysetManager
 import dagger.hilt.android.qualifiers.ApplicationContext
-import net.drehtuer.nextgallery.core.data.nextcloud.SecretCipher
 import java.security.GeneralSecurityException
 import javax.inject.Inject
 import javax.inject.Singleton
+import net.drehtuer.nextgallery.core.data.nextcloud.SecretCipher
 
 /**
  * AES-256-GCM through Tink, with the keyset encrypted by a key in the Android Keystore (D11). The keyset stays on the

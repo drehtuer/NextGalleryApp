@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
+import javax.inject.Inject
+import javax.inject.Singleton
 import net.drehtuer.nextgallery.core.common.AppError
 import net.drehtuer.nextgallery.core.common.AppResult
 import net.drehtuer.nextgallery.core.model.NextcloudAccount
@@ -8,8 +10,6 @@ import net.drehtuer.nextgallery.core.model.RemotePaths
 import net.drehtuer.nextgallery.core.nextcloud.OcsClient
 import net.drehtuer.nextgallery.core.nextcloud.TrashItem
 import net.drehtuer.nextgallery.core.nextcloud.WebDavClient
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /** What to do if the target already has a file of that name (D46). */
 enum class ConflictPolicy { ASK, KEEP_BOTH, REPLACE, SKIP }

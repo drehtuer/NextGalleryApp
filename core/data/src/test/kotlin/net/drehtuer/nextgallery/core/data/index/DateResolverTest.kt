@@ -1,12 +1,12 @@
 package net.drehtuer.nextgallery.core.data.index
 
-import net.drehtuer.nextgallery.core.model.DateSource
-import org.junit.Assert.assertEquals
-import org.junit.Test
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
+import net.drehtuer.nextgallery.core.model.DateSource
+import org.junit.Assert.assertEquals
+import org.junit.Test
 
 class DateResolverTest {
     private val resolver = DateResolver()

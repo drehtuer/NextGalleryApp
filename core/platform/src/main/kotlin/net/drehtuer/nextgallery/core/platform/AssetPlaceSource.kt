@@ -2,11 +2,11 @@ package net.drehtuer.nextgallery.core.platform
 
 import android.content.Context
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.IOException
+import javax.inject.Inject
 import net.drehtuer.nextgallery.core.data.map.PlaceFileParser
 import net.drehtuer.nextgallery.core.data.map.PlaceSource
 import net.drehtuer.nextgallery.core.model.Place
-import java.io.IOException
-import javax.inject.Inject
 
 /** Reads the place list bundled with the app (D45); `tools/build-places-asset.sh` creates it. */
 class AssetPlaceSource(private val context: Context, private val assetPath: String) : PlaceSource {

@@ -1,7 +1,5 @@
 package net.drehtuer.nextgallery.core.data.map
 
-import net.drehtuer.nextgallery.core.model.GeoPoint
-import net.drehtuer.nextgallery.core.model.Place
 import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.ceil
@@ -12,6 +10,8 @@ import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
+import net.drehtuer.nextgallery.core.model.GeoPoint
+import net.drehtuer.nextgallery.core.model.Place
 
 /** Finds the nearest place quickly: places are sorted into cells of one degree, so only a few are compared. */
 class PlaceIndex(places: List<Place>) {

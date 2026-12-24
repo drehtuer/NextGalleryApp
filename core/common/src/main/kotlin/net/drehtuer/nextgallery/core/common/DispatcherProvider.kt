@@ -1,8 +1,8 @@
 package net.drehtuer.nextgallery.core.common
 
+import javax.inject.Inject
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import javax.inject.Inject
 
 /** Injectable dispatchers, so tests can replace them with a test dispatcher. */
 interface DispatcherProvider {

@@ -8,6 +8,8 @@ import android.os.Bundle
 import android.provider.MediaStore
 import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.IOException
+import javax.inject.Inject
 import kotlinx.coroutines.withContext
 import net.drehtuer.nextgallery.core.common.DispatcherProvider
 import net.drehtuer.nextgallery.core.common.deleteIfPossible
@@ -15,8 +17,6 @@ import net.drehtuer.nextgallery.core.data.edit.EncodedImage
 import net.drehtuer.nextgallery.core.data.edit.MediaWriteSink
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.PlatformConfirmation
-import java.io.IOException
-import javax.inject.Inject
 
 class MediaStoreWriter @Inject constructor(
     @param:ApplicationContext private val context: Context,

@@ -9,10 +9,10 @@ import androidx.work.OutOfQuotaPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
-import net.drehtuer.nextgallery.core.data.index.IndexMode
-import net.drehtuer.nextgallery.core.data.index.WorkScheduler
 import java.util.concurrent.TimeUnit
 import javax.inject.Inject
+import net.drehtuer.nextgallery.core.data.index.IndexMode
+import net.drehtuer.nextgallery.core.data.index.WorkScheduler
 
 class WorkManagerScheduler @Inject constructor(private val workManager: WorkManager) : WorkScheduler {
     /**

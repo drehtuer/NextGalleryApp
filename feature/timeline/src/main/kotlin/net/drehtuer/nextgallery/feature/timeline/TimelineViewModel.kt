@@ -5,6 +5,9 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.Instant
+import java.time.LocalDate
+import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,9 +34,6 @@ import net.drehtuer.nextgallery.core.model.TrashEffect
 import net.drehtuer.nextgallery.core.model.UploadAvailability
 import net.drehtuer.nextgallery.core.model.UploadHandoff
 import net.drehtuer.nextgallery.core.model.UploadState
-import java.time.Instant
-import java.time.LocalDate
-import javax.inject.Inject
 
 /** [index] is null until the layout is known. [selectedIds] is the app-wide selection (D33). */
 data class TimelineUiState(

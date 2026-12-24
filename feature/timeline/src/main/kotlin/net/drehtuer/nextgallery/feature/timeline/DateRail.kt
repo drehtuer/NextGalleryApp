@@ -40,18 +40,18 @@ import androidx.compose.ui.semantics.hideFromAccessibility
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import net.drehtuer.nextgallery.core.common.ScrollbarDrag
 import net.drehtuer.nextgallery.core.common.ScrollbarMath
 import net.drehtuer.nextgallery.core.data.timeline.DayRailDates
 import net.drehtuer.nextgallery.core.data.timeline.TimelineIndex
+import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 import net.drehtuer.nextgallery.core.ui.component.scrollbarSemantics
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.util.Locale
-import kotlin.math.roundToInt
-import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 
 internal const val DATE_RAIL_THUMB_TAG = "date-rail-thumb"
 internal const val DATE_RAIL_CURRENT_TAG = "date-rail-current"

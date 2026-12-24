@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.data.upload
 
+import java.util.concurrent.atomic.AtomicBoolean
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -16,8 +18,6 @@ import net.drehtuer.nextgallery.core.model.ShareSpec
 import net.drehtuer.nextgallery.core.model.UploadAvailability
 import net.drehtuer.nextgallery.core.model.UploadHandoff
 import net.drehtuer.nextgallery.core.model.UploadState
-import java.util.concurrent.atomic.AtomicBoolean
-import javax.inject.Inject
 
 /** The app never uploads itself: it only hands images to the Nextcloud app (D31). */
 interface UploadHandoffRepository {

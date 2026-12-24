@@ -3,6 +3,8 @@ package net.drehtuer.nextgallery.core.data.nextcloud
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
+import java.io.File
+import java.io.OutputStream
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.toList
@@ -19,8 +21,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
-import java.io.File
-import java.io.OutputStream
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DefaultRemoteShareRepositoryTest {

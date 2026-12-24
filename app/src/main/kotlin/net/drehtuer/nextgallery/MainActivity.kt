@@ -19,13 +19,13 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.ImageLoader
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import net.drehtuer.nextgallery.core.ui.remote.LocalRemoteImageLoader
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
 import net.drehtuer.nextgallery.core.ui.theme.isDark
 import net.drehtuer.nextgallery.feature.viewer.ExternalImageScreen
 import net.drehtuer.nextgallery.image.RemoteImageLoader
 import net.drehtuer.nextgallery.navigation.externalImageUri
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {

@@ -4,9 +4,9 @@ import android.content.Context
 import android.provider.MediaStore
 import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
-import net.drehtuer.nextgallery.core.data.upload.MediaContentSource
 import java.io.InputStream
 import javax.inject.Inject
+import net.drehtuer.nextgallery.core.data.upload.MediaContentSource
 
 class ContentResolverContentSource @Inject constructor(@ApplicationContext private val context: Context) :
     MediaContentSource {

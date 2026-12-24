@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
+import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.runBlocking
 import net.drehtuer.nextgallery.core.model.NextcloudAccount
 import okhttp3.mockwebserver.MockResponse
@@ -10,7 +11,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.ByteArrayOutputStream
 
 class WebDavClientTest {
     private val server = MockWebServer()

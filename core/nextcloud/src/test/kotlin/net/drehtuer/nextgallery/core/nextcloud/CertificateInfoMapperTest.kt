@@ -1,10 +1,10 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
+import java.security.MessageDigest
 import okhttp3.tls.HeldCertificate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.security.MessageDigest
 
 class CertificateInfoMapperTest {
     private val ca = HeldCertificate.Builder().certificateAuthority(0).commonName("Test CA").build()

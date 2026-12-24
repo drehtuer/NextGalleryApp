@@ -4,13 +4,13 @@ import androidx.paging.Pager
 import androidx.paging.PagingConfig
 import androidx.paging.PagingData
 import androidx.paging.map
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import net.drehtuer.nextgallery.core.data.index.TimelineStore
 import net.drehtuer.nextgallery.core.model.DayCount
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
-import javax.inject.Inject
 
 class RoomTimelineStore @Inject constructor(private val dao: TimelineDao) : TimelineStore {
     override fun paged(config: PagingConfig): Flow<PagingData<MediaItem>> =

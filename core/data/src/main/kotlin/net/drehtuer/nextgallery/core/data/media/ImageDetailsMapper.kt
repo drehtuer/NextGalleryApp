@@ -1,11 +1,11 @@
 package net.drehtuer.nextgallery.core.data.media
 
+import java.util.Locale
+import kotlin.math.roundToInt
 import net.drehtuer.nextgallery.core.data.index.GpsParser
 import net.drehtuer.nextgallery.core.model.ImageDetails
 import net.drehtuer.nextgallery.core.model.MediaItem
 import net.drehtuer.nextgallery.core.model.RawExif
-import java.util.Locale
-import kotlin.math.roundToInt
 
 /** Turns raw EXIF values into the text the image info sheet shows. */
 object ImageDetailsMapper {

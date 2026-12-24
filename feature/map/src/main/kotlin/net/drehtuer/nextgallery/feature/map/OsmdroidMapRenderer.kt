@@ -17,9 +17,9 @@ import org.osmdroid.config.Configuration
 import org.osmdroid.events.MapListener
 import org.osmdroid.events.ScrollEvent
 import org.osmdroid.events.ZoomEvent
+import org.osmdroid.util.GeoPoint as OsmGeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.Marker
-import org.osmdroid.util.GeoPoint as OsmGeoPoint
 
 /** [MapRenderer] on osmdroid (D23). Everything it decides is in [OsmdroidSetup] and `MarkerStyle.kt`. */
 internal class OsmdroidMapRenderer(

@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.data.upload
 
+import java.io.FileNotFoundException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -7,7 +8,6 @@ import net.drehtuer.nextgallery.core.data.fakes.TestDispatcherProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.io.FileNotFoundException
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class LocalChecksumsTest {

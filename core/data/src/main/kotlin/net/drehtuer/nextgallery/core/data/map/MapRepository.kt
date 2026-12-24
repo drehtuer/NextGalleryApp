@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.data.map
 
+import javax.inject.Inject
+import kotlin.math.roundToInt
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.Flow
@@ -19,8 +21,6 @@ import net.drehtuer.nextgallery.core.model.GeotaggedImage
 import net.drehtuer.nextgallery.core.model.MapCamera
 import net.drehtuer.nextgallery.core.model.MapCluster
 import net.drehtuer.nextgallery.core.model.Viewport
-import javax.inject.Inject
-import kotlin.math.roundToInt
 
 interface MapRepository {
     /** The clusters in the viewport, recomputed when it settles or when the index changes. */

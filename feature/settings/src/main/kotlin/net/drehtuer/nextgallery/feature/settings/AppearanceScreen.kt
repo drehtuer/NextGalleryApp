@@ -26,12 +26,12 @@ import androidx.compose.ui.semantics.semantics
 import net.drehtuer.nextgallery.core.model.AccentColor
 import net.drehtuer.nextgallery.core.model.ThemeMode
 import net.drehtuer.nextgallery.core.model.UserSettings
+import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
 import net.drehtuer.nextgallery.core.ui.theme.isDark
 import net.drehtuer.nextgallery.core.ui.theme.nextGalleryColorScheme
 import net.drehtuer.nextgallery.core.ui.thumbnail.LARGE_THUMBNAIL_PX
 import net.drehtuer.nextgallery.core.ui.thumbnail.ThumbnailCell
-import net.drehtuer.nextgallery.core.ui.R as CoreUiR
 
 internal const val COLUMN_PREVIEW_CELL_TAG = "column-preview-cell"
 internal const val ACCENT_CHECK_TAG = "accent-check"

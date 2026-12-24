@@ -26,6 +26,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import java.time.LocalDate
 import kotlinx.coroutines.runBlocking
 import net.drehtuer.nextgallery.core.data.timeline.TimelineIndex
 import net.drehtuer.nextgallery.core.model.DayCount
@@ -33,7 +34,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.time.LocalDate
 
 /**
  * A 300 dp grid with rows of 100 dp, so the middle (150 dp) is always in the second visible row.

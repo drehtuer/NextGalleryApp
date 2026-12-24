@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.common
 
+import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
@@ -10,7 +11,6 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import kotlin.math.roundToInt
 
 class ScrollbarDragTest {
     private val scrolled = mutableListOf<Int>()

@@ -1,8 +1,8 @@
 package net.drehtuer.nextgallery.core.data.timeline
 
-import net.drehtuer.nextgallery.core.model.DayCount
 import java.time.LocalDate
 import java.time.YearMonth
+import net.drehtuer.nextgallery.core.model.DayCount
 
 /** A row of the timeline grid. [Photo.photoIndex] is the image's position in the paged list of images. */
 sealed interface TimelineRow {

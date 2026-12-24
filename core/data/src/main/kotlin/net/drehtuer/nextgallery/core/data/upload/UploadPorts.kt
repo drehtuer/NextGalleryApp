@@ -1,10 +1,10 @@
 package net.drehtuer.nextgallery.core.data.upload
 
+import java.io.InputStream
 import kotlinx.coroutines.flow.Flow
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
 import net.drehtuer.nextgallery.core.model.UploadState
-import java.io.InputStream
 
 /** What the last check found for an image, with what is needed to tell whether it is still valid. */
 data class UploadStateRecord(

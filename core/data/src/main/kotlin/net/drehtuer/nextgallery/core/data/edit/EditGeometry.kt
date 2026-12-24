@@ -1,11 +1,11 @@
 package net.drehtuer.nextgallery.core.data.edit
 
+import kotlin.math.roundToInt
 import net.drehtuer.nextgallery.core.model.edit.EditOperation
 import net.drehtuer.nextgallery.core.model.edit.GeometryMapper
 import net.drehtuer.nextgallery.core.model.edit.ImageSize
 import net.drehtuer.nextgallery.core.model.edit.Matrix3
 import net.drehtuer.nextgallery.core.model.edit.NormalizedRect
-import kotlin.math.roundToInt
 
 /**
  * Turns operations into a [RenderPlan] for a given source size. The source size is the upright size: the decoder

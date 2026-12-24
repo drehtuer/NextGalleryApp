@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
+import java.io.IOException
+import java.io.InputStream
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -7,8 +9,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.IOException
-import java.io.InputStream
 
 class MultistatusParserTest {
     private val parser = MultistatusParser()

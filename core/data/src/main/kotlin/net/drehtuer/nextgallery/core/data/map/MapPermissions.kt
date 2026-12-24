@@ -1,7 +1,7 @@
 package net.drehtuer.nextgallery.core.data.map
 
-import net.drehtuer.nextgallery.core.data.access.MediaPermissionSource
 import javax.inject.Inject
+import net.drehtuer.nextgallery.core.data.access.MediaPermissionSource
 
 interface MapPermissions {
     /** `ACCESS_MEDIA_LOCATION`: Android hides the location in photos without it. */

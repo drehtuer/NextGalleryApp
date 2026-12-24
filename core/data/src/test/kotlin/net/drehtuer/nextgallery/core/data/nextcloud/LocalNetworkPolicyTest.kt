@@ -1,10 +1,10 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
+import java.net.InetAddress
+import java.net.UnknownHostException
 import net.drehtuer.nextgallery.core.common.AppError
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import java.net.InetAddress
-import java.net.UnknownHostException
 
 class LocalNetworkPolicyTest {
     private val denied = object : LocalNetworkPermissionSource {

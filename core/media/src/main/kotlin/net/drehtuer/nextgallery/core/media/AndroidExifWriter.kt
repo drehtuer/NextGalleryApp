@@ -9,12 +9,12 @@ import android.provider.MediaStore
 import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.IOException
+import javax.inject.Inject
 import kotlinx.coroutines.withContext
 import net.drehtuer.nextgallery.core.common.DispatcherProvider
 import net.drehtuer.nextgallery.core.data.edit.EncodedImage
 import net.drehtuer.nextgallery.core.data.edit.ExifWriter
-import java.io.IOException
-import javax.inject.Inject
 
 class AndroidExifWriter @Inject constructor(
     @param:ApplicationContext private val context: Context,

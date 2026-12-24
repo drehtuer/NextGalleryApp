@@ -1,8 +1,8 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
+import javax.inject.Inject
 import net.drehtuer.nextgallery.core.model.RemoteItem
 import net.drehtuer.nextgallery.core.model.RemotePaths
-import javax.inject.Inject
 
 sealed interface RemoteMoveStep {
     /** The user decides what happens to [item]. [remaining] is the number of other conflicts seen so far or to come. */

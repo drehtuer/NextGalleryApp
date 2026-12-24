@@ -3,6 +3,7 @@ package net.drehtuer.nextgallery.core.data.media
 import app.cash.turbine.test
 import io.mockk.every
 import io.mockk.mockk
+import java.time.LocalDate
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runTest
 import net.drehtuer.nextgallery.core.data.fakes.FakeMediaIndexStore
@@ -17,7 +18,6 @@ import net.drehtuer.nextgallery.core.model.VirtualFolderSummary
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.LocalDate
 
 class DefaultFolderRepositoryTest {
     private val store = FakeMediaIndexStore()

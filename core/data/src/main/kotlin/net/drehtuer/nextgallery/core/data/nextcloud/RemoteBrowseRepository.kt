@@ -1,5 +1,6 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import net.drehtuer.nextgallery.core.common.AppError
@@ -9,7 +10,6 @@ import net.drehtuer.nextgallery.core.model.RemoteItem
 import net.drehtuer.nextgallery.core.model.RemotePaths
 import net.drehtuer.nextgallery.core.model.SupportedMimeTypes
 import net.drehtuer.nextgallery.core.nextcloud.WebDavClient
-import javax.inject.Inject
 
 /** [items] are the folders and images of [path]; with [error] they are what was loaded before. */
 data class RemoteListing(

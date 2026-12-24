@@ -1,13 +1,13 @@
 package net.drehtuer.nextgallery.core.data.nextcloud
 
+import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.first
 import net.drehtuer.nextgallery.core.common.AppError
 import net.drehtuer.nextgallery.core.common.AppResult
 import net.drehtuer.nextgallery.core.model.NextcloudAccount
 import net.drehtuer.nextgallery.core.nextcloud.NextcloudErrorMapper
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
-import javax.inject.Inject
-import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * Every remote call goes through here. Without an account nothing is sent (D35), and exceptions of the client become

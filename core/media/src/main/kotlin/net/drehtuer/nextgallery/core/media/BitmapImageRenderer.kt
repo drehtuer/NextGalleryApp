@@ -11,6 +11,8 @@ import android.graphics.Path
 import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.IOException
+import javax.inject.Inject
 import kotlinx.coroutines.withContext
 import net.drehtuer.nextgallery.core.common.DispatcherProvider
 import net.drehtuer.nextgallery.core.common.deleteIfPossible
@@ -22,8 +24,6 @@ import net.drehtuer.nextgallery.core.data.edit.RenderPlan
 import net.drehtuer.nextgallery.core.data.edit.RenderStroke
 import net.drehtuer.nextgallery.core.model.edit.ImageSize
 import net.drehtuer.nextgallery.core.model.edit.PreviewImage
-import java.io.IOException
-import javax.inject.Inject
 
 /**
  * Applies a [RenderPlan] with `Matrix`, `Canvas` and `Path`. `ImageDecoder` delivers upright pixels (it applies the

@@ -1,12 +1,12 @@
 package net.drehtuer.nextgallery.feature.folders
 
+import java.time.LocalDate
 import net.drehtuer.nextgallery.core.model.DateSource
 import net.drehtuer.nextgallery.core.model.Folder
 import net.drehtuer.nextgallery.core.model.MediaId
 import net.drehtuer.nextgallery.core.model.MediaItem
 import net.drehtuer.nextgallery.core.model.VirtualFolder
 import net.drehtuer.nextgallery.core.model.VirtualFolderSummary
-import java.time.LocalDate
 
 fun mediaItem(id: Long, bucketId: Long = 7) = MediaItem(
     id = MediaId(id),

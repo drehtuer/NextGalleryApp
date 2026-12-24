@@ -1,8 +1,8 @@
 package net.drehtuer.nextgallery.core.media
 
 import android.content.Context
-import net.drehtuer.nextgallery.core.common.deleteIfPossible
 import java.io.File
+import net.drehtuer.nextgallery.core.common.deleteIfPossible
 
 /** Temporary files of the editor: encoded images and backups. */
 internal object EditorFiles {

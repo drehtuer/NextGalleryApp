@@ -1,5 +1,7 @@
 package net.drehtuer.nextgallery.core.nextcloud
 
+import java.io.InputStream
+import java.io.OutputStream
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -12,8 +14,6 @@ import net.drehtuer.nextgallery.core.nextcloud.PropfindRequestBuilder.asXmlBody
 import okhttp3.Call
 import okhttp3.HttpUrl
 import okhttp3.Request
-import java.io.InputStream
-import java.io.OutputStream
 
 /** A folder and its direct children. [self] is null if the server left the folder itself out. */
 data class RemoteFolder(val self: RemoteItem?, val children: List<RemoteItem>)

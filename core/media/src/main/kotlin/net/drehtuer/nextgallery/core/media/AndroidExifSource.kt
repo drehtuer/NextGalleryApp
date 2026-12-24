@@ -8,12 +8,12 @@ import android.provider.MediaStore
 import androidx.core.net.toUri
 import androidx.exifinterface.media.ExifInterface
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.IOException
+import javax.inject.Inject
 import kotlinx.coroutines.withContext
 import net.drehtuer.nextgallery.core.common.DispatcherProvider
 import net.drehtuer.nextgallery.core.data.index.ExifSource
 import net.drehtuer.nextgallery.core.model.RawExif
-import java.io.IOException
-import javax.inject.Inject
 
 class AndroidExifSource @Inject constructor(
     @param:ApplicationContext private val context: Context,

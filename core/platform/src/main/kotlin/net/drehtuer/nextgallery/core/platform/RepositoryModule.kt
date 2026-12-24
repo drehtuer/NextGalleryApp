@@ -4,6 +4,7 @@ import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
 import net.drehtuer.nextgallery.core.data.access.DefaultMediaAccessRepository
 import net.drehtuer.nextgallery.core.data.access.MediaAccessRepository
 import net.drehtuer.nextgallery.core.data.edit.DefaultEditRepository
@@ -24,7 +25,6 @@ import net.drehtuer.nextgallery.core.data.selection.DefaultSelectionRepository
 import net.drehtuer.nextgallery.core.data.selection.SelectionRepository
 import net.drehtuer.nextgallery.core.data.timeline.DefaultTimelineRepository
 import net.drehtuer.nextgallery.core.data.timeline.TimelineRepository
-import javax.inject.Singleton
 
 /** Binds the `:core:data` interfaces to their default implementations. */
 @Module

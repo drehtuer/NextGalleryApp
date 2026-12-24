@@ -39,12 +39,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import kotlin.math.max
+import kotlin.math.roundToInt
 import net.drehtuer.nextgallery.core.model.edit.NormalizedPoint
 import net.drehtuer.nextgallery.core.model.edit.PreviewImage
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryOverlayColors
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
-import kotlin.math.max
-import kotlin.math.roundToInt
 
 internal const val PEN_CANVAS_TAG = "feature_editor_pen_canvas"
 

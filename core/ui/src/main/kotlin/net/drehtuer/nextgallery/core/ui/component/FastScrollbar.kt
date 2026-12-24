@@ -33,12 +33,12 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import net.drehtuer.nextgallery.core.common.ScrollbarDrag
 import net.drehtuer.nextgallery.core.common.ScrollbarMath
 import net.drehtuer.nextgallery.core.ui.R
 import net.drehtuer.nextgallery.core.ui.theme.NextGalleryTheme
-import kotlin.math.roundToInt
 
 internal const val FAST_SCROLLBAR_THUMB_TAG = "fast-scrollbar-thumb"
 

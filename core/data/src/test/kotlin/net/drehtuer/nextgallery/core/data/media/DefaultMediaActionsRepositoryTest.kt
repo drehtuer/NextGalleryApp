@@ -3,6 +3,7 @@ package net.drehtuer.nextgallery.core.data.media
 import io.mockk.coEvery
 import io.mockk.mockk
 import io.mockk.verify
+import java.io.IOException
 import kotlinx.coroutines.test.runTest
 import net.drehtuer.nextgallery.core.common.AppResult
 import net.drehtuer.nextgallery.core.data.fakes.FakeMediaIndexStore
@@ -15,7 +16,6 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.io.IOException
 
 class DefaultMediaActionsRepositoryTest {
     private val store = FakeMediaIndexStore()
